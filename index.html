@@ -1998,7 +1998,7 @@ async function fill(buf,t,cs){
     else{c.setAttribute("t","inlineStr");const is=doc.createElementNS(NS,"is"),te=doc.createElementNS(NS,"t");te.textContent=String(v);is.append(te);c.append(is)}};
   set("U5",t.registro);set("D6",t.frente);set("G6",t.sector);set("J6",t.cuadrante);set("M6",t.distrito);set("S6",t.calle);set("D7",t.tramo);set("M7",t.condicion);set("S7",t.plano);
   cs.forEach((c,i)=>{const r=11+i;set("C"+r,c.lote);set("D"+r,c.cond);set("E"+r,tipoOf(c));set("G"+r,+c.lt||"");set("H"+r,+c.le||"");set("I"+r,+c.hp||"");set("J"+r,c.terr);
-    set("K"+r,"SERIE 25 / SN2 / 160mm");set("M"+r,"0.30 M X 0.60 M");set("N"+r,0.3);set("O"+r,0.3);set("P"+r,0.15);set("U"+r,"NO APLICA");set("V"+r,fmtD(fOf(c,"fInst")||c.fecha))});
+    set("K"+r,"SERIE 25 / SN2 / 160mm");set("M"+r,"0.30 M X 0.60 M");set("N"+r,0.3);set("O"+r,0.3);set("P"+r,0.15);set("U"+r,"NO APLICA");set("V"+r,fmtD(hoy()))}); // fecha de verificación = día en que se genera el protocolo
   if(t.ph){set("G26","X");set("G27","X");set("M26",fmtD(t.phF))}
   zip.file(p,new XMLSerializer().serializeToString(doc));
   let wb=await zip.file("xl/workbook.xml").async("string");
