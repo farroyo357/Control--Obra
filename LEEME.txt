@@ -1,0 +1,4 @@
+CONTROL DE OBRA · versión propia (fuera de Claude)
+Abre GUIA.html: son 5 pasos (GitHub Pages, registro en Microsoft, carpeta de datos en OneDrive, config.js y uso).
+Archivos que se suben a GitHub: index.html, od.js, config.js, msal-browser.min.js, control.txt, valcd.txt, protocolo.txt, manifest.json, icono.png
+Carpeta datos-iniciales: NO va a GitHub; su contenido se sube a la carpeta "datos" de tu OneDrive (son tus datos actuales).

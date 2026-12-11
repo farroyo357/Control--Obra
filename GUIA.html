@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guía de instalación</title>
+<style>body{font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:16px;color:#15171a;background:#f7f8fa}h1{font-size:24px;margin:8px 0}h2{font-size:19px;margin:26px 0 6px;color:#1F4E79}.c{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px;margin:10px 0}code{background:#eef1f5;padding:1px 5px;border-radius:4px;word-break:break-all}.n{color:#5b6475;font-size:14px}li{margin:4px 0}.w{background:#fff7e6;border-color:#f2c46d}</style></head><body>
+<h1>Tu app de Control de Obra · guía de instalación</h1>
+<p class="n">Saneamiento Señor Cautivo · conexiones domiciliarias, línea y buzones. Se hace una sola vez; después tú y tu equipo la abren desde el celular como cualquier app.</p>
+<div class="c"><b>Cómo funciona:</b> la app es una página web gratuita (GitHub Pages). Cada persona entra con su cuenta Microsoft y los datos se guardan en una carpeta de <b>tu OneDrive</b> que compartes con tu equipo. El Excel de control, los protocolos, las valorizaciones y las programaciones se siguen guardando en tus carpetas de OneDrive como ahora.</div>
+
+<h2>1 · Publicar la app (GitHub Pages, gratis)</h2>
+<ol><li>Crea una cuenta en <b>github.com</b> (gratis).</li>
+<li>Crea un repositorio nuevo llamado <code>control-obra</code>, <b>público</b>.</li>
+<li>En el repositorio toca <b>Add file › Upload files</b> y arrastra <b>todos los archivos de esta carpeta</b> (index.html, od.js, config.js, msal-browser.min.js, control.txt, valcd.txt, protocolo.txt, manifest.json, icono.png). La carpeta <i>datos-iniciales</i> no se sube a GitHub. Toca <b>Commit changes</b>.</li>
+<li>Ve a <b>Settings › Pages</b>: en <i>Source</i> elige <b>Deploy from a branch</b>, rama <b>main</b>, carpeta <b>/ (root)</b> y guarda.</li>
+<li>En 1–2 minutos tu app queda en <code>https://TU-USUARIO.github.io/control-obra/</code>. Anota esa dirección.</li></ol>
+<p class="n">El código queda público, pero tus datos no: viven en tu OneDrive y solo entran las cuentas con las que compartas la carpeta.</p>
+
+<h2>2 · Registrar la app en Microsoft (gratis)</h2>
+<ol><li>Entra a <b>entra.microsoft.com</b> con tu cuenta Microsoft (la de OneDrive).</li>
+<li>Ve a <b>Aplicaciones › Registros de aplicaciones › Nuevo registro</b>.</li>
+<li>Nombre: <code>Control de Obra</code>. Tipos de cuenta: <b>Cuentas de cualquier directorio organizativo y cuentas Microsoft personales</b>.</li>
+<li>URI de redirección: plataforma <b>Aplicación de página única (SPA)</b> y la dirección del paso 1, por ejemplo <code>https://TU-USUARIO.github.io/control-obra/</code>. Toca <b>Registrar</b>.</li>
+<li>Copia el <b>Id. de aplicación (cliente)</b> (formato xxxxxxxx-xxxx-…).</li>
+<li>En <b>Permisos de API</b> agrega <b>Microsoft Graph › Permisos delegados › Files.ReadWrite.All</b> (User.Read ya viene).</li></ol>
+<p class="n">Si el portal te pide crear un directorio o una suscripción, avísame y lo vemos juntos.</p>
+
+<h2>3 · Carpeta de datos en tu OneDrive</h2>
+<ol><li>En OneDrive crea la carpeta <code>Documentos/PROYECTO SANEAMIENTO CAUTIVO/APP CONTROL OBRA/datos</code>.</li>
+<li>Sube ahí <b>todo el contenido de la carpeta <i>datos-iniciales</i></b> (los archivos .json y la carpeta <i>fotos</i>): son tus datos actuales de la app de Claude.</li>
+<li><b>Comparte</b> la carpeta <i>datos</i> con las personas de tu equipo (por correo, <b>“Pueden editar”</b>). No uses “Cualquier persona con el vínculo”.</li>
+<li>Comparte igual, con permiso de edición, la carpeta <code>VALORIZACION CADIS</code> y la carpeta donde está tu Excel de control, para que la app de tu equipo pueda guardar protocolos y valorizaciones.</li>
+<li>Copia el <b>vínculo</b> de la carpeta <i>datos</i> (Compartir › Copiar vínculo).</li></ol>
+
+<h2>4 · Poner los dos datos en config.js</h2>
+<ol><li>En GitHub abre <code>config.js</code> y toca el lápiz (editar).</li>
+<li>Reemplaza <code>PEGA_AQUI_EL_ID_DE_APLICACION</code> por el Id. del paso 2 y <code>PEGA_AQUI_EL_ENLACE_DE_LA_CARPETA_DE_DATOS</code> por el vínculo del paso 3. Guarda (<b>Commit changes</b>).</li></ol>
+
+<h2>5 · Usarla</h2>
+<ol><li>Abre la dirección en el celular, toca <b>Iniciar sesión con Microsoft</b> y acepta los permisos la primera vez.</li>
+<li>En el menú del navegador elige <b>Agregar a pantalla de inicio</b>: queda como app.</li>
+<li>Pásale la dirección a tu equipo: cada uno entra con su cuenta Microsoft (la misma con la que compartiste la carpeta).</li></ol>
+
+<div class="c w"><b>Diferencias con la versión de Claude</b><ul>
+<li>Leer vales de materiales por foto no está (necesita un servicio de inteligencia artificial de pago); se registran a mano.</li>
+<li>La app revisa cambios de tu equipo cada 15 segundos. Si no hay señal, guarda en el celular y sube solo al volver la conexión.</li>
+<li>Ya no hay límite de 1 MB: el Excel y las valorizaciones suben completos a OneDrive.</li>
+<li>Cuando empieces a usar esta app, deja de registrar en la de Claude para no tener dos registros distintos.</li></ul></div>
+</body></html>
