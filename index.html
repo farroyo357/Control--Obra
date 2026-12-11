@@ -1876,7 +1876,11 @@ function renderPPC(pp){
 }
 
 // ---------- tramos
-function renderTramos(T){
+function renderTramos(T,force){
+  const fc0=$("fCon"),ae=document.activeElement,inF=!fc0.hidden&&fc0.contains(ae);
+  // mientras escribes en el formulario no se redibuja la lista (si no, el formulario se mueve y pierdes el cursor)
+  if(inF&&!force&&Date.now()>(renderTramos.fz||0)){renderTramos.pend=T;return}
+  renderTramos.pend=null;
   const C=S.con;const fc=$("fCon");$("reg").append(fc);
   const box=$("tramos");box.replaceChildren();
   if(!T.length){box.append(el("div",{class:"empty"},"Todavía no hay tramos. Crea el primero para registrar sus conexiones."));return}
@@ -1915,7 +1919,10 @@ function renderTramos(T){
     if(conTramo&&conTramo.id===t.id&&!fc.hidden)card.after(fc);
   });
   if(conTramo&&!T.some(t=>t.id===conTramo.id)){fc.hidden=true;conTramo=null}
+  if(inF&&!fc.hidden&&ae&&ae.id&&$(ae.id))$(ae.id).focus({preventScroll:true});
 }
+function flushTramos(){const p=renderTramos.pend;if(p)renderTramos(p,true)}
+$("fCon").addEventListener("focusout",()=>setTimeout(()=>{if(!$("fCon").contains(document.activeElement))flushTramos()},250));
 
 // ---------- formularios
 $("btnNuevoTramo").onclick=()=>{$("fTramo").hidden=false;$("t_tramo").focus()};
@@ -1931,7 +1938,7 @@ const limpiarFotos=()=>["f_exc","f_ins","f_rel"].forEach(i=>$(i).value="");
 function abrirCon(t){conTramo=t;editId=null;limpiarFotos();$("fConTit").textContent="Nueva conexión · "+t.tramo;$("btnConSave").textContent="Guardar conexión";["c_lote","c_lt","c_le","c_hp"].forEach(i=>$(i).value="");$("c_adic").checked=false;$("c_adicN").textContent=cfg().tot;$("c_etapa").value="EXCAVADA";Object.values(FKEY).forEach(k=>$("d_"+k).value="");verFechas();const f=$("fCon");$("tr-"+t.id).after(f);f.hidden=false;$("c_lote").focus()}
 function editar(t,c){conTramo=t;editId=c.id;limpiarFotos();$("fConTit").textContent="Editar "+c.lote;$("btnConSave").textContent="Guardar cambios";$("c_lote").value=c.lote;segSet("cond",c.cond);segSet("tipo",tipoOf(c));segSet("col",c.col||"200");segSet("terr",c.terr);$("c_adic").checked=!!c.adic;$("c_adicN").textContent=cfg().tot;$("c_etapa").value=etapaOf(c);Object.values(FKEY).forEach(k=>$("d_"+k).value=fOf(c,k)||"");verFechas();$("c_lt").value=+c.lt>0?c.lt:"";$("c_le").value=+c.le>0?c.le:"";$("c_hp").value=+c.hp>0?c.hp:"";const f=$("fCon");$("tr-"+t.id).after(f);f.hidden=false;$("c_lt").focus()}
 $("btnCancCon").onclick=()=>{$("fCon").hidden=true;conTramo=null;editId=null};
-$("fCon").onsubmit=async e=>{e.preventDefault();if(!db||!conTramo||guardando)return;guardando=true;const bt=$("btnConSave"),bl=bt.textContent;bt.disabled=true;bt.textContent="Guardando…";try{await guardarCon()}finally{guardando=false;bt.disabled=false;bt.textContent=bl}};
+$("fCon").onsubmit=async e=>{e.preventDefault();if(!db||!conTramo||guardando)return;guardando=true;const bt=$("btnConSave"),bl=bt.textContent;bt.disabled=true;bt.textContent="Guardando…";try{await guardarCon()}finally{guardando=false;bt.disabled=false;bt.textContent=bl;renderTramos.fz=Date.now()+2500;flushTramos()}};
 let guardando=false;
 async function guardarCon(){
   const et=$("c_etapa").value,ei=ETAPAS.indexOf(et),d0=hoy();
