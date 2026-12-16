@@ -114,6 +114,9 @@ async function subirBytes(driveId,parentId,name,blob,conflict){conflict=conflict
   const s=await gj(`/drives/${driveId}/items/${parentId}:/${encodeURIComponent(name)}:/createUploadSession`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({item:{"@microsoft.graph.conflictBehavior":conflict}})});
   const CH=327680*10;let last;for(let i=0;i<blob.size;i+=CH){const part=blob.slice(i,Math.min(blob.size,i+CH));last=await fetch(s.uploadUrl,{method:"PUT",headers:{"Content-Range":`bytes ${i}-${i+part.size-1}/${blob.size}`},body:part});if(!last.ok&&last.status!==202)throw new Error("Subida "+last.status)}return last.json()}
 const URLS=new Map();window.odUrlDe=id=>urlDe(id);
+// plano base (privado): vive en la carpeta de datos de OneDrive, nunca en GitHub
+window.odLeerDatos=async name=>{await root;const r=await g(`/drives/${D}/items/${F}:/${encodeURIComponent(name)}:/content`);return r.blob()};
+window.odSubirDatos=async(name,blob)=>{await root;return subirBytes(D,F,name,blob,"replace")};
 async function urlDe(id){if(URLS.has(id))return URLS.get(id);const p=(async()=>{await fotos();const r=await g(`/drives/${D}/items/${FOT}:/${encodeURIComponent(id)}:/content`);return URL.createObjectURL(await r.blob())})();URLS.set(id,p);p.catch(()=>URLS.delete(id));return p}
 const assets={upload:async(blob)=>{const f=await fotos();const id=rid()+rid().slice(0,12);await subirBytes(D,f,id,blob);const u=URL.createObjectURL(blob);URLS.set(id,Promise.resolve(u));return{id,url:"/_blob/"+id,sizeBytes:blob.size,contentType:blob.type||"application/octet-stream"}},
   delete:async id=>{const f=await fotos();await g(`/drives/${D}/items/${f}:/${encodeURIComponent(id)}`,{method:"DELETE",allow:[404]})},list:async()=>({assets:[],usage:{}})};

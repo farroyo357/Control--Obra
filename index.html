@@ -337,7 +337,7 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
           <label style="grid-column:1/-1">Notas del día<input id="inNota" placeholder="Ej.: visita de supervisión, se detectó interferencia de agua en Mz C"></label>
           <div class="act"><button id="btnPers" class="pri">Guardar día</button></div>
         </div>
-        <div class="gctl" style="margin-top:12px"><input id="pd_fecha" type="date" aria-label="Fecha del parte" style="min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"><button id="btnParte">Parte diario PDF</button></div>
+        <div class="gctl" style="margin-top:12px"><input id="pd_fecha" type="date" aria-label="Fecha del parte" style="min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"><button id="btnParte">Parte diario PDF</button><button id="btnInfEj" type="button">🗺️ Informe de ejecución</button></div>
         <p class="sub" style="margin-top:10px" id="persInfo"></p>
       </div>
     </div>
@@ -935,7 +935,7 @@ document.querySelectorAll(".rsub button").forEach(b=>b.onclick=()=>go(b.dataset.
 function cerrarSheet(){$("sheet").hidden=true;$("fab").setAttribute("aria-expanded","false")}
 function sheet(t,items){$("shT").textContent=t;$("shB").replaceChildren(...items.map(([ic,tt,sub,fn])=>el("button",{type:"button",class:"opt",onclick:()=>{cerrarSheet();fn()}},el("span",{class:"ic"},ic),el("span",{},tt,sub?el("small",{},sub):null))));$("sheet").hidden=false}
 $("sheet").onclick=e=>{if(e.target.id==="sheet")cerrarSheet()};document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarSheet()});
-document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>b.dataset.go==="mas"?sheet("Más secciones",[["📝","Parte diario","Avance, maquinaria, personal e incidencias del día",()=>go("pd")],["📈","PPC","Plan semanal y cumplimiento",()=>go("ppc")],["⚠","Incidencias","Paralizaciones y horas perdidas",()=>go("inc")],["🛡","Calidad","Observaciones y densidades",()=>go("cal")],["🚜","Equipo","Horómetro, combustible y rendimiento",()=>go("eq")],["💰","Valorización","Metrados y montos",()=>go("val")],["🕘","Tareo","Asistencia, horas hombre y costo de mano de obra",()=>{go("tar");tCargar()}],["🪨","Agregados y combustible","Agregados, combustible, eliminación y cisternas",()=>go("ins")],["🦺","EPP","Entregas, firmas y reposiciones",()=>go("epp")],["〰️","Línea","También en Registro › Línea",()=>go("lin")],["🔑","Cuenta","Cerrar sesión o cambiar de usuario",()=>{if(confirm("¿Cerrar sesión en este equipo?"))window.odSalir&&window.odSalir()}],["⭕","Buzones","Cotas, coordenadas y protocolo firmado",()=>go("bzn")],["📊","Costo real","Costo real contra valorizado y margen",()=>go("cos")],["🧾","Cobranza","Valorizaciones, facturas y saldo de la O.S.",()=>go("cob")],["🚧","Restricciones","Lo que falta liberar · próximas 3 semanas",()=>go("res")],["➕","Adicionales","Consultas, adicionales y deductivos",()=>go("adi")],["📁","Dossier","Dossier de calidad por tramo",()=>go("dos")]]):go(b.dataset.go));
+document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>b.dataset.go==="mas"?sheet("Más secciones",[["📝","Parte diario","Avance, maquinaria, personal e incidencias del día",()=>go("pd")],["🗺️","Informe de ejecución","PDF con plano de lo ejecutado: línea, conexiones y buzones",()=>informeEjecucion()],["📈","PPC","Plan semanal y cumplimiento",()=>go("ppc")],["⚠","Incidencias","Paralizaciones y horas perdidas",()=>go("inc")],["🛡","Calidad","Observaciones y densidades",()=>go("cal")],["🚜","Equipo","Horómetro, combustible y rendimiento",()=>go("eq")],["💰","Valorización","Metrados y montos",()=>go("val")],["🕘","Tareo","Asistencia, horas hombre y costo de mano de obra",()=>{go("tar");tCargar()}],["🪨","Agregados y combustible","Agregados, combustible, eliminación y cisternas",()=>go("ins")],["🦺","EPP","Entregas, firmas y reposiciones",()=>go("epp")],["〰️","Línea","También en Registro › Línea",()=>go("lin")],["🔑","Cuenta","Cerrar sesión o cambiar de usuario",()=>{if(confirm("¿Cerrar sesión en este equipo?"))window.odSalir&&window.odSalir()}],["⭕","Buzones","Cotas, coordenadas y protocolo firmado",()=>go("bzn")],["📊","Costo real","Costo real contra valorizado y margen",()=>go("cos")],["🧾","Cobranza","Valorizaciones, facturas y saldo de la O.S.",()=>go("cob")],["🚧","Restricciones","Lo que falta liberar · próximas 3 semanas",()=>go("res")],["➕","Adicionales","Consultas, adicionales y deductivos",()=>go("adi")],["📁","Dossier","Dossier de calidad por tramo",()=>go("dos")]]):go(b.dataset.go));
 function elegirTramo(titulo,fn){const T=S.tramos;if(!T.length){go("reg");msg("Primero registra un tramo");setTimeout(()=>$("fTramo")?.scrollIntoView({behavior:"smooth"}),150);return}
   if(T.length===1)return fn(T[0]);sheet(titulo,T.map(t=>["🧱",t.tramo,[t.cuadrante&&"C"+t.cuadrante,normE(t.estado)].filter(Boolean).join(" · "),()=>fn(t)]))}
 $("fab").onclick=()=>{if(!$("sheet").hidden)return cerrarSheet();$("fab").setAttribute("aria-expanded","true");
@@ -2635,6 +2635,123 @@ function initPD(){$("pdF").value=hoy();$("pdF").max=hoy();$("pdF").onchange=()=>
 async function fotoData(id,max){const u=window.odUrlDe?await window.odUrlDe(id):"/_blob/"+id;const b=await (await fetch(u)).blob();const im=await createImageBitmap(b);const s=Math.min(1,(max||1000)/Math.max(im.width,im.height));
   const w=Math.round(im.width*s),h=Math.round(im.height*s);const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);return{d:cv.toDataURL("image/jpeg",0.82),w,h}}
 
+// ================= INFORME DE EJECUCIÓN: plano con lo ejecutado + cuadros (distinto de la programación)
+let GEO4=null,TIDX=null;const TIMG={};
+const TURL={};
+// plano base: en el artefacto de Claude viaja con la página; en la app de GitHub se lee de OneDrive (plano-base.zip), porque el repositorio es público
+async function geoCarga(){if(GEO4)return;
+  try{const r=await fetch("plano/geo4.json");if(r.ok){GEO4=await r.json();try{TIDX=await (await fetch("plano/indice.json")).json()}catch(e){TIDX=null}return}}catch(e){}
+  if(!window.odLeerDatos)throw new Error("sin plano");let b;try{b=await window.odLeerDatos("plano-base.zip")}catch(e){throw new Error("sin plano")}
+  const z=await JSZip.loadAsync(b);GEO4=JSON.parse(await z.file("geo4.json").async("string"));TIDX=JSON.parse(await z.file("indice.json").async("string"));
+  for(const k of TIDX.t){const f=z.file("t_"+k+".jpg");if(f)TURL[k]=URL.createObjectURL(new Blob([await f.async("arraybuffer")],{type:"image/jpeg"}))}}
+function planoSubir(){const i=el("input",{type:"file",accept:".zip"});i.onchange=async()=>{const f=i.files[0];if(!f)return;if(!/plano/i.test(f.name))return msg("Elige el archivo plano-base.zip");
+  try{msg("Subiendo el plano base a OneDrive…");await window.odSubirDatos("plano-base.zip",f);GEO4=null;msg("Plano base guardado: ya puedes sacar el informe")}catch(e){msg("No se pudo subir el plano")}};i.click()}
+const ieNorm=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/^CP48/,"CPC48");
+let IE_LN=null;
+function ieOkXY(x,y){x=+x;y=+y;return x>362000&&x<365000&&y>8817000&&y<8822000}
+function ieBz(code,obs){const z=(S.bz||[]).find(b=>nk(b.cod)===nk(code));const g=GEO4.bz[code]||GEO4.bz[String(code).toUpperCase()];
+  if(z&&z.x!==""&&z.x!=null){if(ieOkXY(z.x,z.y)){const p=[+z.x,+z.y];if(g&&Math.hypot(p[0]-g[0],p[1]-g[1])>15)obs.add(`${code}: la coordenada del protocolo queda a ${Math.round(Math.hypot(p[0]-g[0],p[1]-g[1]))} m del ${code} del plano base. Se dibujó con la coordenada del protocolo; confirmar el código o la coordenada.`);return p}
+    obs.add(`${code}: coordenada del protocolo fuera de rango (E ${z.x}, N ${z.y}); revisar. Se dibujó con el plano base.`)}
+  return g?[g[0],g[1]]:null}
+function ieLot(code,obs){if(GEO4.lot[code])return GEO4.lot[code];if(!IE_LN){IE_LN={};for(const k in GEO4.lot){const n=ieNorm(k);if(!(n in IE_LN))IE_LN[n]=k}}
+  const k=IE_LN[ieNorm(code)];if(k){obs.add(`Conexión «${code}»: el código no coincide exactamente con el plano (${k}); unificar la escritura.`);return GEO4.lot[k]}obs.add(`Conexión «${code}»: no se encontró en el plano base.`);return null}
+function ieDatos(){const obs=new Set();const key=(a,b)=>[nk(a),nk(b)].sort().join("|");const SEG={};
+  (S.lin||[]).forEach(t=>{const a=lAv(t),g=lGeo(t);const ej=lEj(g,a);const est=ej?"EJECUTADO":a.EXC>0?"EN PROCESO":"SIN INICIAR";const s=SEG[key(t.bi,t.bf)]||(SEG[key(t.bi,t.bf)]={a:t.bi,b:t.bf,cu:String(t.cuad||""),lin:null,dom:null});s.lin={t,a,g,est};
+    if(normE(t.estado)==="APROBADO"&&!ej)obs.add(`Línea ${t.bi} → ${t.bf}: el protocolo figura APROBADO pero en la app hay ${n2(a.EXC)} m de excavación, ${n2(a.TUB)} m de tubería y ${n2(a.REL)} m de relleno de ${n2(g.L)} m. Registrar el avance faltante en el Parte diario.`)});
+  (S.tramos||[]).forEach(t=>{const [a,b]=String(t.tramo).split("@").map(x=>x.trim());if(!a||!b)return;const cs=S.con.filter(c=>c.tramoId===t.id).sort((x,y)=>String(x.lote).localeCompare(String(y.lote),"es",{numeric:true}));
+    const s=SEG[key(a,b)]||(SEG[key(a,b)]={a,b,cu:String(t.cuadrante||""),lin:null,dom:null});s.dom={t,cs};if(!s.cu)s.cu=String(t.cuadrante||"")});
+  const segs=Object.values(SEG).sort((x,y)=>x.cu.localeCompare(y.cu,"es",{numeric:true})||x.a.localeCompare(y.a,"es",{numeric:true}));
+  segs.forEach((s,i)=>{s.n="T"+(i+1);const C=s.dom&&s.dom.cs.length;s.alc=s.lin&&s.dom?"Línea y conexiones":s.lin?"Solo línea":C?"Solo conexiones":"Sin avance";s.sh={"Línea y conexiones":"L+C","Solo línea":"L","Solo conexiones":"C","Sin avance":"—"}[s.alc];
+    if(s.lin&&s.dom&&!C)obs.add(`${s.a} → ${s.b}: tramo con línea y conexiones, pero sus conexiones domiciliarias aún no están registradas en la app.`);
+    s.A=ieBz(s.a,obs);s.B=ieBz(s.b,obs);if(s.dom)s.dom.cs.forEach(c=>c._p=ieLot(c.lote,obs))});
+  const BZ=(S.bz||[]).map(z=>{const A=bzAv(z);const ex=bzEx(z);const est=ex?(A.interv?"INTERVENIDO":"SIN TRABAJOS"):A.ej?"CONSTRUIDO":A.ini?"EN CONSTRUCCIÓN":"SIN INICIAR";
+    if(ex&&normE(z.estado)==="APROBADO"&&!A.interv)obs.add(`${z.cod} (existente): protocolo APROBADO sin trabajos registrados (media caña, dados o empalme).`);
+    return{z,A,ex,est,p:ieBz(z.cod,obs),hechas:etbOf(z).filter(([k])=>(z.av||{})[k]).map(([,n])=>n),falt:ex?[]:etbOf(z).filter(([k])=>!(z.av||{})[k]&&(k!=="DEM"||/REHAB/i.test(z.cond||""))).map(([,n])=>n)}});
+  const C=S.con,tap=C.filter(c=>eIdx(c)>=3).length;const meta=+cfg().tot||400;
+  const LS=segs.filter(s=>s.lin);const Lt=LS.reduce((x,s)=>x+s.lin.g.L,0),Ltub=LS.reduce((x,s)=>x+Math.min(s.lin.a.TUB,s.lin.g.L),0),Lrel=LS.reduce((x,s)=>x+Math.min(s.lin.a.REL,s.lin.g.LX||s.lin.g.L),0),Lexc=LS.reduce((x,s)=>x+Math.min(s.lin.a.EXC,s.lin.g.LX||s.lin.g.L),0);
+  const cAp=segs.filter(s=>s.dom&&normE(s.dom.t.estado)==="APROBADO").reduce((x,s)=>x+s.dom.cs.filter(c=>eIdx(c)>=3).length,0);
+  return{segs,BZ,obs:[...obs],tap,meta,tot:C.length,cAp,lt:C.reduce((x,c)=>x+(+c.lt||0),0),le:C.reduce((x,c)=>x+(+c.le||0),0),Lt,Ltub,Lrel,Lexc,bzC:BZ.filter(b=>!b.ex),bzX:BZ.filter(b=>b.ex)}}
+const IEC={ok:"#13A05A",proc:"#E08A00",pend:"#8A94A6",navy:"#14213D",int:"#7B2CBF",rh:"#1F5FD1",ref:"#9AA3B2",bad:"#C0392B"};
+const ieLcol=e=>e==="EJECUTADO"?IEC.ok:e==="EN PROCESO"?IEC.proc:IEC.pend;
+const ieBcol=e=>e==="CONSTRUIDO"?IEC.ok:e==="EN CONSTRUCCIÓN"?IEC.proc:e==="INTERVENIDO"?IEC.int:IEC.pend;
+function ieTile(k){if(!TIMG[k])TIMG[k]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=TURL[k]||"plano/t_"+k+".jpg"});return TIMG[k]}
+async function ieMapa(D,win,sel,det,Wpx,Hpx){
+  let [x0,y0,x1,y1]=win;const asp=Wpx/Hpx;let W=x1-x0,H=y1-y0;if(W/H<asp){const c=(x0+x1)/2;W=H*asp;x0=c-W/2;x1=c+W/2}else{const c=(y0+y1)/2;H=W/asp;y0=c-H/2;y1=c+H/2}
+  const cv=document.createElement("canvas");cv.width=Wpx;cv.height=Hpx;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,Wpx,Hpx);const k=Wpx/W;const X=x=>(x-x0)*k,Y=y=>(y1-y)*k;
+  if(TIDX){const s=TIDX.s;const L=new Set(TIDX.t);const jobs=[];for(let i=Math.floor((x0-TIDX.x0)/s);i<=Math.floor((x1-TIDX.x0)/s);i++)for(let j=Math.floor((y0-TIDX.y0)/s);j<=Math.floor((y1-TIDX.y0)/s);j++){const kk=i+"_"+j;if(!L.has(kk))continue;jobs.push(ieTile(kk).then(im=>{if(im){const tx=TIDX.x0+i*s,ty=TIDX.y0+(j+1)*s;g.drawImage(im,X(tx),Y(ty),s*k+1,s*k+1)}}))}await Promise.all(jobs)}
+  const fs=Math.max(15,Math.min(30,Wpx/95));const halo=(t,x,y,col,f,al)=>{g.font=`700 ${f}px Archivo,Arial,sans-serif`;g.textAlign=al||"center";g.lineWidth=f/4.5;g.strokeStyle="rgba(255,255,255,.95)";g.lineJoin="round";g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
+  const line=(A,B,col,w,dash)=>{g.save();g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w;g.lineCap=dash?"round":"butt";g.beginPath();g.moveTo(X(A[0]),Y(A[1]));g.lineTo(X(B[0]),Y(B[1]));g.stroke();g.restore()};
+  const S_=D.segs.filter(s=>!sel||sel.has(s.cu));const lw=Math.max(8,Wpx/200);
+  for(const s of S_){if(!(s.A&&s.B))continue;
+    if(s.lin){line(s.A,s.B,"#fff",lw*1.6);line(s.A,s.B,ieLcol(s.lin.est),lw);const f=s.lin.g.L?Math.min(1,s.lin.a.TUB/s.lin.g.L):0;if(s.lin.est!=="EJECUTADO"&&f>0)line(s.A,[s.A[0]+(s.B[0]-s.A[0])*f,s.A[1]+(s.B[1]-s.A[1])*f],IEC.ok,lw*0.4)}
+    else line(s.A,s.B,IEC.ref,Math.max(2,lw*0.22),[2,lw*0.7])}
+  for(const s of S_){if(!(s.A&&s.B&&s.dom))continue;const A=s.A,B=s.B,dx=B[0]-A[0],dy=B[1]-A[1];
+    for(const c of s.dom.cs){const p=c._p;if(!p)continue;const t=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/(dx*dx+dy*dy||1)));const f=[A[0]+t*dx,A[1]+t*dy];const col=eIdx(c)>=3?IEC.ok:IEC.proc;
+      line(p,f,"#fff",lw*0.55);line(p,f,col,lw*0.3);g.beginPath();g.arc(X(p[0]),Y(p[1]),det?lw*0.75:lw*0.45,0,7);g.fillStyle=col;g.fill();g.lineWidth=2;g.strokeStyle="#fff";g.stroke();
+      if(det)halo(c.lote,X(p[0]),Y(p[1])-lw*1.1,col,fs*0.72)}}
+  const seen=new Set();S_.forEach(s=>{seen.add(nk(s.a));seen.add(nk(s.b))});
+  const BZm={};D.BZ.forEach(b=>BZm[nk(b.z.cod)]=b);
+  const pts=[];S_.forEach(s=>[[s.a,s.A],[s.b,s.B]].forEach(([c,p])=>{if(p&&!pts.some(q=>q[0]===nk(c)))pts.push([nk(c),c,p])}));
+  D.BZ.forEach(b=>{if((!sel||sel.has(String(b.z.cuad)))&&b.p&&!pts.some(q=>q[0]===nk(b.z.cod)))pts.push([nk(b.z.cod),b.z.cod,b.p])});
+  for(const [kk,c,p] of pts){const b=BZm[kk];const col=b?ieBcol(b.est):IEC.navy;g.beginPath();g.arc(X(p[0]),Y(p[1]),lw*0.9,0,7);g.fillStyle="#fff";g.fill();g.lineWidth=lw*0.38;g.strokeStyle=col;g.stroke();g.beginPath();g.arc(X(p[0]),Y(p[1]),lw*0.2,0,7);g.fillStyle=col;g.fill();halo(c,X(p[0])+lw*1.2,Y(p[1])+fs*1.05,IEC.navy,fs*0.8,"left")}
+  for(const s of S_){if(!(s.A&&s.B))continue;halo(`${s.n} · ${s.sh}`,(X(s.A[0])+X(s.B[0]))/2,(Y(s.A[1])+Y(s.B[1]))/2-lw*1.3,s.lin?ieLcol(s.lin.est):IEC.rh,fs*0.9)}
+  // norte y escala
+  const nx=Wpx-70,ny=40;g.fillStyle=IEC.navy;g.beginPath();g.moveTo(nx,ny);g.lineTo(nx-14,ny+42);g.lineTo(nx,ny+32);g.lineTo(nx+14,ny+42);g.closePath();g.fill();halo("N",nx,ny+78,IEC.navy,28);
+  const m=[5,10,20,50,100].find(v=>v*k>Wpx*0.12)||100,sx=30,sy=Hpx-40,bw=m*k;g.fillStyle="rgba(255,255,255,.92)";g.fillRect(sx-12,sy-46,bw+70,64);for(let i=0;i<4;i++){g.fillStyle=i%2?"#fff":IEC.navy;g.fillRect(sx+i*bw/4,sy-12,bw/4,12)}g.strokeStyle=IEC.navy;g.lineWidth=1.5;g.strokeRect(sx,sy-12,bw,12);halo("0",sx,sy-20,IEC.navy,18);halo(m+" m",sx+bw,sy-20,IEC.navy,18);
+  g.strokeStyle=IEC.navy;g.lineWidth=4;g.strokeRect(0,0,Wpx,Hpx);return cv.toDataURL("image/jpeg",0.86)}
+async function informeEjecucion(){
+  if(!dl)return msg("Esta vista no permite descargar archivos");if(!window.jspdf)return msg("No se pudo cargar el generador de PDF");
+  msg("Preparando el informe de ejecución…");try{await geoCarga()}catch(e){if(window.odSubirDatos)return sheet("Falta el plano base",[["🗺️","Cargar plano base","Elige el archivo plano-base.zip (se guarda en tu OneDrive, carpeta datos)",planoSubir]]);return msg("No se pudo cargar el plano base")}
+  const D=ieDatos();const doc=new window.jspdf.jsPDF({unit:"mm",format:"a3",orientation:"landscape"});
+  const TX=v=>String(v).replace(/—/g,"-").replace(/→/g,"->").replace(/·/g,"-").replace(/✓/g,"OK").replace(/≥/g,">=");const _t=doc.text.bind(doc);doc.text=(v,...r)=>_t(Array.isArray(v)?v.map(TX):TX(v),...r);const _a=doc.autoTable.bind(doc);doc.autoTable=o=>_a({...o,didParseCell:d=>{d.cell.text=d.cell.text.map(TX)}});
+  const hx=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];const corte=fmtD(hoy());const cus=[...new Set(D.segs.map(s=>s.cu).filter(Boolean))].sort();
+  const NL=3+cus.length;let lam=0;
+  const panel=(tit,extra)=>{lam++;const x=314,w=96;doc.setDrawColor(...hx(IEC.navy));doc.setLineWidth(0.4);doc.rect(x,10,w,277);doc.setFillColor(...hx(IEC.navy));doc.rect(x,10,w,30,"F");doc.setTextColor(255);doc.setFontSize(14);doc.text("INFORME DE EJECUCIÓN",x+5,20);doc.setFontSize(8);doc.setTextColor(201,209,224);doc.text("Alcantarillado: conexiones, línea y buzones",x+5,26);doc.setTextColor(255);doc.setFontSize(10.5);doc.text(tit,x+5,35);
+    let y=48;[["Proyecto","Saneamiento Señor Cautivo – Pasco"],["Contratista","Consorcio Saneamiento Señor Cautivo"],["Colaborador","CADIS"],["Supervisión","Consorcio Supervisor Pasco-Perú"],["Sector / cuadrantes","4 / "+(cus.join(" y ")||"-")],["Corte de información",corte]].forEach(([k,v])=>{doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text(k.toUpperCase(),x+5,y);doc.setFontSize(8.8);doc.setTextColor(...hx(IEC.navy));doc.text(v,x+5,y+4.3);y+=10});
+    doc.setDrawColor(227,230,236);doc.line(x+5,y,x+w-5,y);y+=5;doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text("RESUMEN DE EJECUCIÓN",x+5,y);y+=6;
+    [[`${D.tap} / ${D.meta}`,`conexiones tapadas (${(D.tap/D.meta*100).toFixed(1)} % de la meta) · ${D.cAp} con protocolo aprobado`],[`${n1(D.lt)} m`,`tubería de conexión · ${n1(D.le)} m de zanja`],[`${n1(D.Ltub)} / ${n1(D.Lt)} m`,`línea: tubería instalada · excavado ${n1(D.Lexc)} m · relleno ${n1(D.Lrel)} m`],[`${D.bzC.filter(b=>b.est==="CONSTRUIDO").length} / ${D.bzC.length}`,`buzones construidos · ${D.bzX.filter(b=>b.est==="INTERVENIDO").length} existentes intervenidos`]].forEach(([v,t])=>{doc.setFontSize(12);doc.setTextColor(...hx(IEC.navy));doc.text(v,x+5,y);doc.setFontSize(6.8);doc.setTextColor(138,148,166);doc.text(doc.splitTextToSize(TX(t),w-10)[0],x+5,y+4);y+=10});
+    if(extra)y=extra(x,y,w);doc.setFillColor(245,246,248);doc.rect(x,267,w,20,"F");doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text("LÁMINA",x+5,273);doc.setFontSize(12);doc.setTextColor(...hx(IEC.navy));doc.text(String(lam).padStart(2,"0")+" / "+String(NL).padStart(2,"0"),x+5,281);doc.setFontSize(7);doc.setTextColor(138,148,166);doc.text("Elab.: residente de obra · app Control de Obra",x+w-5,281,{align:"right"})};
+  const alcBlk=sel=>(x,y,w)=>{doc.setDrawColor(227,230,236);doc.line(x+5,y,x+w-5,y);y+=5;doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text("ALCANCE POR TRAMO (L = línea · C = conexiones)",x+5,y);y+=5;
+    for(const s of D.segs.filter(s=>!sel||sel.has(s.cu))){if(y>222)break;if(s.lin){doc.setDrawColor(...hx(ieLcol(s.lin.est)));doc.setLineWidth(1.6);doc.line(x+5,y-0.8,x+11,y-0.8)}else{doc.setDrawColor(...hx(IEC.ref));doc.setLineWidth(0.5);doc.setLineDashPattern([0.6,0.8],0);doc.line(x+5,y-0.8,x+11,y-0.8);doc.setLineDashPattern([],0)}doc.setLineWidth(0.2);doc.setFontSize(6.6);doc.setTextColor(...hx(IEC.navy));doc.text(`${s.n} ${s.a} → ${s.b} · ${s.alc.toLowerCase()}`,x+14,y);y+=4}
+    y+=2;doc.setDrawColor(227,230,236);doc.line(x+5,y,x+w-5,y);y+=5;doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text("LEYENDA",x+5,y);y+=5;
+    [["L",IEC.ok,"Línea ejecutada"],["L",IEC.proc,"Línea en proceso (verde fino: tubería ya instalada)"],["d",IEC.ref,"Tramo solo conexiones (sin línea)"],["o",IEC.ok,"Conexión tapada"],["o",IEC.proc,"Conexión en proceso"],["b",IEC.ok,"Buzón construido"],["b",IEC.proc,"Buzón en construcción"],["b",IEC.int,"Buzón existente intervenido"]].forEach(([k,c,t])=>{if(y>262)return;doc.setDrawColor(...hx(c));doc.setFillColor(...hx(c));
+      if(k==="L"){doc.setLineWidth(1.6);doc.line(x+5,y-0.8,x+11,y-0.8)}else if(k==="d"){doc.setLineWidth(0.5);doc.setLineDashPattern([0.6,0.8],0);doc.line(x+5,y-0.8,x+11,y-0.8);doc.setLineDashPattern([],0)}else if(k==="o")doc.circle(x+8,y-0.8,1.2,"F");else{doc.setLineWidth(0.6);doc.setFillColor(255,255,255);doc.circle(x+8,y-0.8,1.4,"FD")}
+      doc.setLineWidth(0.2);doc.setFontSize(6.8);doc.setTextColor(...hx(IEC.navy));doc.text(t,x+14,y);y+=4.2});return y};
+  const bbox=sel=>{const P=[];D.segs.filter(s=>!sel||sel.has(s.cu)).forEach(s=>{[s.A,s.B].forEach(p=>p&&P.push(p));if(s.dom)s.dom.cs.forEach(c=>c._p&&P.push(c._p))});D.BZ.forEach(b=>{if(b.p&&(!sel||sel.has(String(b.z.cuad))))P.push(b.p)});
+    if(!P.length)return null;const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return[Math.min(...xs)-10,Math.min(...ys)-10,Math.max(...xs)+10,Math.max(...ys)+10]};
+  const MW=2400,MH=Math.round(2400*277/300);
+  const wG=bbox(null);if(wG){msg("Dibujando el plano general…");doc.addImage(await ieMapa(D,wG,null,false,MW,MH),"JPEG",10,10,300,277);panel("Plano general de ejecución",alcBlk(null))}
+  for(const cu of cus){const sel=new Set([cu]);const w=bbox(sel);if(!w)continue;msg("Dibujando el cuadrante "+cu+"…");doc.addPage("a3","landscape");doc.addImage(await ieMapa(D,w,sel,true,MW,MH),"JPEG",10,10,300,277);panel("Cuadrante "+cu+" · detalle",alcBlk(sel))}
+  // cuadro de conexiones
+  doc.addPage("a3","landscape");doc.setFontSize(13);doc.setTextColor(...hx(IEC.navy));doc.text("CUADRO DE CONEXIONES DOMICILIARIAS EJECUTADAS",12,18);const B=[];let n=0;
+  D.segs.forEach(s=>(s.dom?s.dom.cs:[]).forEach(c=>{n++;B.push([n,`${s.n} ${s.a}→${s.b}`,c.lote,s.cu,c.cond||"",c.col||"",c.terr||"",n2(+c.le||0),n2(+c.lt||0),n2(+c.hp||0),fmtD(fOf(c,"fExc")),fmtD(fOf(c,"fInst")),fmtD(fOf(c,"fCaja")),fmtD(fOf(c,"fTap")),etapaOf(c)])}));
+  doc.autoTable({startY:22,head:[["N°","Tramo","Conexión","C.","Cond.","Ø","Terr.","Zanja (m)","Tubo (m)","H.P.","Excavación","Instalación","Caja/dados","Tapado","Etapa"]],body:[...B,[{content:"TOTAL",styles:{fontStyle:"bold"}},"",`${B.length} conexiones`,"","","","",n2(D.le),n2(D.lt),"","","","","",`${D.tap} tapadas`]],styles:{fontSize:7,cellPadding:1.2},headStyles:{fillColor:hx(IEC.navy),fontSize:7},margin:{left:12,right:112},
+    didParseCell:d=>{if(d.section==="body"&&d.column.index===14)d.cell.styles.textColor=String(d.cell.raw).startsWith("TAPADA")||String(d.cell.raw).includes("tapadas")?hx(IEC.ok):hx(IEC.proc)}});
+  panel("Cuadro de conexiones",(x,y,w)=>{doc.setDrawColor(227,230,236);doc.line(x+5,y,x+w-5,y);y+=5;doc.setFontSize(6.5);doc.setTextColor(138,148,166);doc.text("PROTOCOLOS DE CONEXIONES",x+5,y);y+=5;
+    D.segs.filter(s=>s.dom&&s.dom.cs.length).forEach(s=>{if(y>262)return;const e=normE(s.dom.t.estado);doc.setFontSize(7);doc.setTextColor(...hx(e==="APROBADO"?IEC.ok:IEC.rh));doc.text(s.n,x+5,y);doc.setTextColor(...hx(IEC.navy));doc.text(`${e.toLowerCase()}${e==="APROBADO"&&s.dom.t.fFirma?" · "+fmtD(s.dom.t.fFirma):""}${s.dom.t.ph?" · PH":""}${s.dom.t.dens?" · dens.":""}`,x+14,y);y+=4});return y});
+  // alcance, línea y buzones
+  doc.addPage("a3","landscape");doc.setFontSize(13);doc.setTextColor(...hx(IEC.navy));doc.text("ALCANCE EJECUTADO POR TRAMO (BUZÓN A BUZÓN)",12,18);
+  const AC={"Línea y conexiones":IEC.int,"Solo línea":IEC.proc,"Solo conexiones":IEC.rh,"Sin avance":IEC.pend};
+  doc.autoTable({startY:22,head:[["N°","Tramo","C.","Alcance ejecutado","Línea (tubería / relleno)","Estado línea","Conexiones tapadas","Protocolo línea","Protocolo conexiones"]],
+    body:D.segs.map(s=>[s.n,`${s.a}→${s.b}`,s.cu,s.alc,s.lin?`${n2(s.lin.a.TUB)} / ${n2(s.lin.a.REL)} de ${n2(s.lin.g.L)} m`:"-",s.lin?s.lin.est.toLowerCase():"-",s.dom&&s.dom.cs.length?`${s.dom.cs.filter(c=>eIdx(c)>=3).length} / ${s.dom.cs.length}`:"-",s.lin?normE(s.lin.t.estado).toLowerCase():"-",s.dom&&s.dom.cs.length?normE(s.dom.t.estado).toLowerCase():"-"]),
+    styles:{fontSize:7.2,cellPadding:1.3},headStyles:{fillColor:hx(IEC.navy),fontSize:7.2},margin:{left:12,right:112},didParseCell:d=>{if(d.section==="body"&&d.column.index===3){d.cell.styles.textColor=hx(AC[d.cell.raw]||IEC.navy);d.cell.styles.fontStyle="bold"}}});
+  let y=doc.lastAutoTable.finalY+8;doc.setFontSize(13);doc.setTextColor(...hx(IEC.navy));doc.text("LÍNEA DE ALCANTARILLADO",12,y);const pc=(v,L)=>L?`${n2(v)} (${Math.min(100,Math.round(v/L*100))}%)`:n2(v);
+  doc.autoTable({startY:y+3,head:[["N°","Tramo","C.","DN","Tubería (m)","Excav. (m)","Excavación","Refine/cama","Tubería","Relleno","Estado","Protocolo","PH / dens."]],
+    body:D.segs.filter(s=>s.lin).map(s=>{const a=s.lin.a,g=s.lin.g;return[s.n,`${s.a}→${s.b}`,s.cu,s.lin.t.dn||"",n2(g.L),n2(g.LX||g.L),pc(a.EXC,g.LX||g.L),pc(a.CAM,g.L),pc(a.TUB,g.L),pc(a.REL,g.LX||g.L),s.lin.est.toLowerCase(),normE(s.lin.t.estado).toLowerCase(),(s.lin.t.ph?"PH OK":"PH -")+" · "+(s.lin.t.dens?"D OK":"D -")]}),
+    styles:{fontSize:7.2,cellPadding:1.3},headStyles:{fillColor:hx(IEC.navy),fontSize:7.2},margin:{left:12,right:112}});
+  y=doc.lastAutoTable.finalY+8;doc.setFontSize(13);doc.text("BUZONES (PT-18)",12,y);
+  doc.autoTable({startY:y+3,head:[["Buzón","C.","Tipo","Cond.","C. tapa","C. fondo","H (m)","Partidas ejecutadas","Estado","Protocolo"]],
+    body:D.BZ.sort((a,b)=>String(a.z.cuad).localeCompare(String(b.z.cuad))||String(a.z.cod).localeCompare(String(b.z.cod),"es",{numeric:true})).map(b=>{const z=b.z,h=bzH(z);return[z.cod,z.cuad||"",b.ex?"Existente":"Construcción",z.cond||"",z.ct!==""&&z.ct!=null?(+z.ct).toFixed(3):"-",z.cf!==""&&z.cf!=null?(+z.cf).toFixed(3):"-",h!=null?n2(h):"-",(b.hechas.join(", ")||"-")+(b.falt.length?" (falta: "+b.falt.join(", ")+")":""),b.est.toLowerCase(),normE(z.estado).toLowerCase()]}),
+    styles:{fontSize:6.8,cellPadding:1.2},headStyles:{fillColor:hx(IEC.navy),fontSize:7},columnStyles:{7:{cellWidth:95}},margin:{left:12,right:112}});
+  panel("Alcance, línea y buzones");
+  // observaciones y firmas
+  doc.addPage("a3","landscape");doc.setFontSize(13);doc.setTextColor(...hx(IEC.bad));doc.text("OBSERVACIONES PARA REVISAR ANTES DE PRESENTAR",12,18);y=26;doc.setFontSize(9);doc.setTextColor(...hx(IEC.navy));
+  (D.obs.length?D.obs:["Sin observaciones."]).forEach(o=>{const L=doc.splitTextToSize("• "+TX(o),285);if(y+L.length*4.6>262){return}doc.text(L,12,y);y+=L.length*4.6+2});
+  y+=6;doc.setFontSize(13);doc.text("ALCANCE DEL INFORME",12,y);y+=7;doc.setFontSize(9);
+  ["Fuente: registro de la app de control de obra, corte al "+corte+". Plano base: red de alcantarillado del Sector 4.","Alcance por tramo: «Línea y conexiones» cuando el tramo tiene línea registrada y también tramo de conexiones; «Solo conexiones» cuando solo se instalaron conexiones domiciliarias.","Conexiones: solo se cuentan como ejecutadas las tapadas; para valorizar se requiere además el protocolo firmado del tramo.","Buzones existentes: solo intervención (media caña, dados, picado y empalme); no se cuentan como buzones construidos.","La prueba de densidad es control de calidad: se registra para culminar sin observaciones, pero no se valoriza."].forEach(t=>{const L=doc.splitTextToSize("• "+TX(t),285);doc.text(L,12,y);y+=L.length*4.6+1.5});
+  panel("Observaciones y conformidad",(x,y,w)=>{y+=30;["Residente de obra","Supervisión"].forEach(t=>{doc.setDrawColor(...hx(IEC.navy));doc.setLineWidth(0.3);doc.line(x+10,y,x+w-10,y);doc.setFontSize(8);doc.setTextColor(...hx(IEC.navy));doc.text(t,x+w/2,y+4.5,{align:"center"});y+=34});return y});
+  try{await dl.save({filename:"Informe de ejecucion "+corte.replace(/\//g,"-")+".pdf",data:doc.output("blob")});msg("Informe de ejecución generado")}catch(e){msg(e&&e.code==="declined"?"Descarga cancelada":"No se pudo descargar el PDF")}}
+
 // ================= GESTIÓN: costo real, cobranza, restricciones, adicionales, dossier
 const nk=s=>String(s||"").replace(/\s+/g,"").toUpperCase();
 const tramosOpc=()=>{const m=new Map();S.tramos.forEach(t=>m.set(nk(t.tramo),fmtTr(t.tramo)));(cfg().tramoAsig||[]).forEach(t=>{if(t&&!m.has(nk(t)))m.set(nk(t),fmtTr(t))});return[...m.values()].sort((a,b)=>a.localeCompare(b,"es",{numeric:true}))};
@@ -2796,7 +2913,7 @@ function initGest(){
 }
 
 // ---------- datos
-initEpp();initIns();initTar();initGest();initLin();initPD();fillCfg();render();
+initEpp();initIns();initTar();initGest();initLin();initPD();$("btnInfEj").onclick=()=>informeEjecucion();fillCfg();render();
 (async()=>{
   const timer=setTimeout(()=>{if(!S.ok)$("resumen").textContent="El registro tarda en cargar. Revisa tu conexión a internet."},10000);
   dl=await window.claude?.use?.("downloads")??null;
