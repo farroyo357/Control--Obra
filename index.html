@@ -91,6 +91,7 @@ h3{font-size:15px;font-weight:700;margin:0 0 8px}
 .alert{border-radius:10px;padding:12px 14px;margin:0 0 14px;font-weight:600;display:flex;gap:10px;align-items:flex-start}
 .alert.bad{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
 .alert.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.rsub{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scrollbar-width:none}.rsub button{flex:1 0 auto;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}.rsub button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .alert.ok{background:color-mix(in srgb,var(--ok) 13%,transparent);color:var(--ok)}
 .kgrp{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--mut)}
 .kpis{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -212,6 +213,11 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
     <button role="tab" data-tab="tar" aria-selected="false">Tareo</button>
     <button role="tab" data-tab="ins" aria-selected="false">Insumos</button>
     <button role="tab" data-tab="epp" aria-selected="false">EPP</button>
+    <button role="tab" data-tab="cos" aria-selected="false">Costo real</button>
+    <button role="tab" data-tab="cob" aria-selected="false">Cobranza</button>
+    <button role="tab" data-tab="res" aria-selected="false">Restricciones</button>
+    <button role="tab" data-tab="adi" aria-selected="false">Adicionales</button>
+    <button role="tab" data-tab="dos" aria-selected="false">Dossier</button>
   </div>
 
   <!-- DASHBOARD -->
@@ -325,6 +331,7 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
 
   <!-- REGISTRO -->
   <section id="reg" hidden>
+    <div class="rsub" role="group" aria-label="Qué registrar"><button type="button" data-sub="reg">🏠 Conexiones</button><button type="button" data-sub="lin">〰️ Línea (tramos)</button><button type="button" data-sub="bzn">⭕ Buzones</button></div>
     <div class="head"><h2 style="margin:0">Tramos</h2><button class="pri" id="btnNuevoTramo">+ Nuevo tramo</button></div>
     <form class="form" id="fTramo" hidden>
       <label>Tramo<input id="t_tramo" required placeholder="BZ03-482-A @ BZ03-397"></label>
@@ -700,6 +707,7 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
 
   <!-- LÍNEA -->
   <section id="lin" hidden>
+    <div class="rsub" role="group" aria-label="Qué registrar"><button type="button" data-sub="reg">🏠 Conexiones</button><button type="button" data-sub="lin">〰️ Línea (tramos)</button><button type="button" data-sub="bzn">⭕ Buzones</button></div>
     <h2>Línea de alcantarillado</h2>
     <p class="lead">Tramos de buzón a buzón con los datos del protocolo PT-19 y su avance diario en metros. Las longitudes, el desnivel y la pendiente salen solos de los buzones. Cuando el protocolo esté lleno y firmado, tómale foto: el tramo queda APROBADO con su evidencia.</p>
     <div class="kpis" id="lnK"></div>
@@ -713,7 +721,7 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
       <p class="sub" style="margin:0 0 8px">Registra primero los dos buzones en <b>Buzones</b>: así la app calcula LH, DH, longitud entre ejes y entre caras, tubería instalada, altura promedio y pendiente, igual que el protocolo.</p>
       <form class="form" id="fLin"><label>Buzón inicio<input id="l_bi" list="dlBz" placeholder="Ej.: BZ03-240-A" autocapitalize="characters"></label><label>Buzón fin<input id="l_bf" list="dlBz" placeholder="Ej.: BZ03-78" autocapitalize="characters"></label>
         <label>Condición de red<select id="l_cond"><option value="PY">Proyectado</option><option value="RH">Rehabilitado</option></select></label><label>Diámetro<select id="l_dn"><option value="200">DN 200 mm</option><option value="250">DN 250 mm</option></select></label>
-        <label>Longitud instalada tub. (m)<input id="l_L" type="number" step="0.001" min="0" inputmode="decimal" placeholder="automática"></label><label>Altura promedio H.P. (m)<input id="l_hp" type="number" step="0.01" min="0" inputmode="decimal" placeholder="automática"></label>
+        <label>Longitud de excavación (m)<input id="l_lx" type="number" step="0.001" min="0" inputmode="decimal" placeholder="automática"></label><label>Longitud de tubería instalada (m)<input id="l_L" type="number" step="0.001" min="0" inputmode="decimal" placeholder="automática"></label><label>Altura promedio H.P. (m)<input id="l_hp" type="number" step="0.01" min="0" inputmode="decimal" placeholder="automática"></label>
         <label>Terreno normal TN (m)<input id="l_tn" type="number" step="0.001" min="0" inputmode="decimal"></label><label>Terreno rocoso TR (m)<input id="l_tr" type="number" step="0.001" min="0" inputmode="decimal"></label>
         <label>Calle y/o ref.<input id="l_calle" placeholder="Ej.: Av. Unión"></label><label>Plano de ref.<input id="l_plano" placeholder="Ej.: PRALC-41"></label><label>Cuadrante *<input id="l_cuad" list="dlCu" inputmode="numeric" placeholder="del buzón de inicio, o escribe"></label><label>Sector *<input id="l_sec" inputmode="numeric" value="4"></label><label>Frente<input id="l_fre"></label><label>N° registro<input id="l_nreg"></label>
         <p class="sub" id="l_calc" style="grid-column:1/-1;margin:0"></p>
@@ -725,6 +733,7 @@ td select{width:auto;min-height:34px;padding:4px 6px;font-size:13px}
 
   <!-- BUZONES -->
   <section id="bzn" hidden>
+    <div class="rsub" role="group" aria-label="Qué registrar"><button type="button" data-sub="reg">🏠 Conexiones</button><button type="button" data-sub="lin">〰️ Línea (tramos)</button><button type="button" data-sub="bzn">⭕ Buzones</button></div>
     <h2>Buzones</h2>
     <p class="lead">Cada buzón con los datos del protocolo PT-18: cotas, altura, coordenadas UTM y condición. Cuando el protocolo esté lleno y firmado, tómale foto: el buzón queda APROBADO con su evidencia.</p>
     <div class="kpis" id="bzK"></div>
@@ -861,13 +870,15 @@ const setV=(id,v)=>{const e=$(id);if(e.firstChild&&e.firstChild.nodeType===3&&e.
 
 // ---------- tabs
 const TABS=["dash","reg","prog","ppc","inc","mat","cal","eq","val","tar","ins","epp","cos","cob","res","adi","dos","lin","bzn"],MAIN=["dash","reg","prog","mat"];
-function go(tab){document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===tab));TABS.forEach(id=>$(id).hidden=id!==tab);if(tab==="tar"&&typeof tCargar==="function")try{tCargar()}catch(e){}
-  document.querySelectorAll(".bnav button").forEach(b=>{const on=b.dataset.go===tab||(b.dataset.go==="mas"&&!MAIN.includes(tab));on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});cerrarSheet();window.scrollTo({top:0})}
+const REGG=["reg","lin","bzn"];
+function go(tab){const grp=t=>REGG.includes(t)?"reg":t;document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===grp(tab)));document.querySelectorAll(".rsub button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.sub===tab));TABS.forEach(id=>$(id).hidden=id!==tab);if(tab==="tar"&&typeof tCargar==="function")try{tCargar()}catch(e){}
+  document.querySelectorAll(".bnav button").forEach(b=>{const on=b.dataset.go===grp(tab)||(b.dataset.go==="mas"&&!MAIN.includes(grp(tab)));on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});cerrarSheet();window.scrollTo({top:0})}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll(".rsub button").forEach(b=>b.onclick=()=>go(b.dataset.sub));
 function cerrarSheet(){$("sheet").hidden=true;$("fab").setAttribute("aria-expanded","false")}
 function sheet(t,items){$("shT").textContent=t;$("shB").replaceChildren(...items.map(([ic,tt,sub,fn])=>el("button",{type:"button",class:"opt",onclick:()=>{cerrarSheet();fn()}},el("span",{class:"ic"},ic),el("span",{},tt,sub?el("small",{},sub):null))));$("sheet").hidden=false}
 $("sheet").onclick=e=>{if(e.target.id==="sheet")cerrarSheet()};document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrarSheet()});
-document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>b.dataset.go==="mas"?sheet("Más secciones",[["📈","PPC","Plan semanal y cumplimiento",()=>go("ppc")],["⚠","Incidencias","Paralizaciones y horas perdidas",()=>go("inc")],["🛡","Calidad","Observaciones y densidades",()=>go("cal")],["🚜","Equipo","Horómetro, combustible y rendimiento",()=>go("eq")],["💰","Valorización","Metrados y montos",()=>go("val")],["🕘","Tareo","Asistencia, horas hombre y costo de mano de obra",()=>{go("tar");tCargar()}],["🪨","Agregados y combustible","Agregados, combustible, eliminación y cisternas",()=>go("ins")],["🦺","EPP","Entregas, firmas y reposiciones",()=>go("epp")],["〰️","Línea","Tramos, avance diario y protocolo firmado",()=>go("lin")],["🔑","Cuenta","Cerrar sesión o cambiar de usuario",()=>{if(confirm("¿Cerrar sesión en este equipo?"))window.odSalir&&window.odSalir()}],["⭕","Buzones","Cotas, coordenadas y protocolo firmado",()=>go("bzn")],["📊","Costo real","Costo real contra valorizado y margen",()=>go("cos")],["🧾","Cobranza","Valorizaciones, facturas y saldo de la O.S.",()=>go("cob")],["🚧","Restricciones","Lo que falta liberar · próximas 3 semanas",()=>go("res")],["➕","Adicionales","Consultas, adicionales y deductivos",()=>go("adi")],["📁","Dossier","Dossier de calidad por tramo",()=>go("dos")]]):go(b.dataset.go));
+document.querySelectorAll(".bnav button").forEach(b=>b.onclick=()=>b.dataset.go==="mas"?sheet("Más secciones",[["📈","PPC","Plan semanal y cumplimiento",()=>go("ppc")],["⚠","Incidencias","Paralizaciones y horas perdidas",()=>go("inc")],["🛡","Calidad","Observaciones y densidades",()=>go("cal")],["🚜","Equipo","Horómetro, combustible y rendimiento",()=>go("eq")],["💰","Valorización","Metrados y montos",()=>go("val")],["🕘","Tareo","Asistencia, horas hombre y costo de mano de obra",()=>{go("tar");tCargar()}],["🪨","Agregados y combustible","Agregados, combustible, eliminación y cisternas",()=>go("ins")],["🦺","EPP","Entregas, firmas y reposiciones",()=>go("epp")],["〰️","Línea","También en Registro › Línea",()=>go("lin")],["🔑","Cuenta","Cerrar sesión o cambiar de usuario",()=>{if(confirm("¿Cerrar sesión en este equipo?"))window.odSalir&&window.odSalir()}],["⭕","Buzones","Cotas, coordenadas y protocolo firmado",()=>go("bzn")],["📊","Costo real","Costo real contra valorizado y margen",()=>go("cos")],["🧾","Cobranza","Valorizaciones, facturas y saldo de la O.S.",()=>go("cob")],["🚧","Restricciones","Lo que falta liberar · próximas 3 semanas",()=>go("res")],["➕","Adicionales","Consultas, adicionales y deductivos",()=>go("adi")],["📁","Dossier","Dossier de calidad por tramo",()=>go("dos")]]):go(b.dataset.go));
 function elegirTramo(titulo,fn){const T=S.tramos;if(!T.length){go("reg");msg("Primero registra un tramo");setTimeout(()=>$("fTramo")?.scrollIntoView({behavior:"smooth"}),150);return}
   if(T.length===1)return fn(T[0]);sheet(titulo,T.map(t=>["🧱",t.tramo,[t.cuadrante&&"C"+t.cuadrante,normE(t.estado)].filter(Boolean).join(" · "),()=>fn(t)]))}
 $("fab").onclick=()=>{if(!$("sheet").hidden)return cerrarSheet();$("fab").setAttribute("aria-expanded","true");
@@ -1876,11 +1887,7 @@ function renderPPC(pp){
 }
 
 // ---------- tramos
-function renderTramos(T,force){
-  const fc0=$("fCon"),ae=document.activeElement,inF=!fc0.hidden&&fc0.contains(ae);
-  // mientras escribes en el formulario no se redibuja la lista (si no, el formulario se mueve y pierdes el cursor)
-  if(inF&&!force&&Date.now()>(renderTramos.fz||0)){renderTramos.pend=T;return}
-  renderTramos.pend=null;
+function renderTramos(T){
   const C=S.con;const fc=$("fCon");$("reg").append(fc);
   const box=$("tramos");box.replaceChildren();
   if(!T.length){box.append(el("div",{class:"empty"},"Todavía no hay tramos. Crea el primero para registrar sus conexiones."));return}
@@ -1919,10 +1926,7 @@ function renderTramos(T,force){
     if(conTramo&&conTramo.id===t.id&&!fc.hidden)card.after(fc);
   });
   if(conTramo&&!T.some(t=>t.id===conTramo.id)){fc.hidden=true;conTramo=null}
-  if(inF&&!fc.hidden&&ae&&ae.id&&$(ae.id))$(ae.id).focus({preventScroll:true});
 }
-function flushTramos(){const p=renderTramos.pend;if(p)renderTramos(p,true)}
-$("fCon").addEventListener("focusout",()=>setTimeout(()=>{if(!$("fCon").contains(document.activeElement))flushTramos()},250));
 
 // ---------- formularios
 $("btnNuevoTramo").onclick=()=>{$("fTramo").hidden=false;$("t_tramo").focus()};
@@ -1938,7 +1942,7 @@ const limpiarFotos=()=>["f_exc","f_ins","f_rel"].forEach(i=>$(i).value="");
 function abrirCon(t){conTramo=t;editId=null;limpiarFotos();$("fConTit").textContent="Nueva conexión · "+t.tramo;$("btnConSave").textContent="Guardar conexión";["c_lote","c_lt","c_le","c_hp"].forEach(i=>$(i).value="");$("c_adic").checked=false;$("c_adicN").textContent=cfg().tot;$("c_etapa").value="EXCAVADA";Object.values(FKEY).forEach(k=>$("d_"+k).value="");verFechas();const f=$("fCon");$("tr-"+t.id).after(f);f.hidden=false;$("c_lote").focus()}
 function editar(t,c){conTramo=t;editId=c.id;limpiarFotos();$("fConTit").textContent="Editar "+c.lote;$("btnConSave").textContent="Guardar cambios";$("c_lote").value=c.lote;segSet("cond",c.cond);segSet("tipo",tipoOf(c));segSet("col",c.col||"200");segSet("terr",c.terr);$("c_adic").checked=!!c.adic;$("c_adicN").textContent=cfg().tot;$("c_etapa").value=etapaOf(c);Object.values(FKEY).forEach(k=>$("d_"+k).value=fOf(c,k)||"");verFechas();$("c_lt").value=+c.lt>0?c.lt:"";$("c_le").value=+c.le>0?c.le:"";$("c_hp").value=+c.hp>0?c.hp:"";const f=$("fCon");$("tr-"+t.id).after(f);f.hidden=false;$("c_lt").focus()}
 $("btnCancCon").onclick=()=>{$("fCon").hidden=true;conTramo=null;editId=null};
-$("fCon").onsubmit=async e=>{e.preventDefault();if(!db||!conTramo||guardando)return;guardando=true;const bt=$("btnConSave"),bl=bt.textContent;bt.disabled=true;bt.textContent="Guardando…";try{await guardarCon()}finally{guardando=false;bt.disabled=false;bt.textContent=bl;renderTramos.fz=Date.now()+2500;flushTramos()}};
+$("fCon").onsubmit=async e=>{e.preventDefault();if(!db||!conTramo||guardando)return;guardando=true;const bt=$("btnConSave"),bl=bt.textContent;bt.disabled=true;bt.textContent="Guardando…";try{await guardarCon()}finally{guardando=false;bt.disabled=false;bt.textContent=bl}};
 let guardando=false;
 async function guardarCon(){
   const et=$("c_etapa").value,ei=ETAPAS.indexOf(et),d0=hoy();
@@ -1998,7 +2002,7 @@ async function fill(buf,t,cs){
     else{c.setAttribute("t","inlineStr");const is=doc.createElementNS(NS,"is"),te=doc.createElementNS(NS,"t");te.textContent=String(v);is.append(te);c.append(is)}};
   set("U5",t.registro);set("D6",t.frente);set("G6",t.sector);set("J6",t.cuadrante);set("M6",t.distrito);set("S6",t.calle);set("D7",t.tramo);set("M7",t.condicion);set("S7",t.plano);
   cs.forEach((c,i)=>{const r=11+i;set("C"+r,c.lote);set("D"+r,c.cond);set("E"+r,tipoOf(c));set("G"+r,+c.lt||"");set("H"+r,+c.le||"");set("I"+r,+c.hp||"");set("J"+r,c.terr);
-    set("K"+r,"SERIE 25 / SN2 / 160mm");set("M"+r,"0.30 M X 0.60 M");set("N"+r,0.3);set("O"+r,0.3);set("P"+r,0.15);set("U"+r,"NO APLICA");set("V"+r,fmtD(hoy()))}); // fecha de verificación = día en que se genera el protocolo
+    set("K"+r,"SERIE 25 / SN2 / 160mm");set("M"+r,"0.30 M X 0.60 M");set("N"+r,0.3);set("O"+r,0.3);set("P"+r,0.15);set("U"+r,"NO APLICA");set("V"+r,fmtD(fOf(c,"fInst")||c.fecha))});
   if(t.ph){set("G26","X");set("G27","X");set("M26",fmtD(t.phF))}
   zip.file(p,new XMLSerializer().serializeToString(doc));
   let wb=await zip.file("xl/workbook.xml").async("string");
@@ -2058,18 +2062,18 @@ function hojasGestion(P,paint){const r2=x=>Math.round(x*100)/100;const d0=hoy();
   out.COSTOS_G=[["Costo real del mes",r2(R.tot)],["Valorizado del mes",r2(R.val)],["Margen del mes",r2(R.val-R.tot)],["Costo real acumulado",r2(at)],["Valorizado acumulado (costo real)",r2(av)],["Margen acumulado",r2(av-at)],["Por cobrar",r2(xc)],["Cobrado",r2(cob)],["Saldo O.S.",r2(Math.max(0,os-cdT))],["Monto O.S.",r2(os)],["Restricciones abiertas",restA.length],["Restricciones vencidas",restA.filter(r=>r.fLim&&r.fLim<d0).length],
     ["Adicionales aprobados",r2(sA(a=>a.tipo==="ADICIONAL"&&a.estado==="APROBADA"))],["Adicionales en trámite",r2(sA(a=>a.tipo==="ADICIONAL"&&(a.estado==="PENDIENTE"||a.estado==="RESPONDIDA")))],["Deductivos aprobados",r2(sA(a=>a.tipo==="DEDUCTIVO"&&a.estado==="APROBADA"))],["Consultas sin respuesta",A.filter(a=>a.tipo==="CONSULTA"&&a.estado==="PENDIENTE").length],["Tramos con dossier completo",D.filter(x=>x.pct===1).length],["Tramos registrados",D.length],["Avance promedio del dossier",D.length?r2(D.reduce((s,x)=>s+x.pct,0)/D.length):0]];
   // línea y buzones
-  const LL=[...(S.lin||[])].sort((a,b)=>lName(a).localeCompare(lName(b),"es",{numeric:true}));const LR=LL.map(t=>{const a=lAv(t);const g=lGeo(t);const l=g.L;const ej=l&&a.REL>=l-0.05;return{t,a,g,l,ej,ini:a.EXC>0}});
-  out.LINEA=[H(["Tramo","Cuadrante","Sector","Condición","DN","Tubería (m)","H.P. (m)","Pend. (‰)","TN (m)","TR (m)","Excavado","Cama","Tubería inst.","Relleno","Avance","Estado","Protocolo","F. firma","PH","Densidad"]),
-    ...LR.map(r=>[paint("TXT",lName(r.t)),paint("TXT",r.t.cuad||""),paint("TXT",r.t.sec||""),paint("TXT",r.t.cond==="RH"?"Rehabilitado":"Proyectado"),paint("NUM",+r.t.dn||200),paint("NUM",r2(r.l)),paint("NUM",r.g.HP?r2(r.g.HP):0),paint("NUM",r.g.PEND!=null?r2(r.g.PEND):0),paint("NUM",+r.t.tn||0),paint("NUM",+r.t.tr||0),
-      paint("NUM",r2(r.a.EXC)),paint("NUM",r2(r.a.CAM)),paint("NUM",r2(r.a.TUB)),paint("NUM",r2(r.a.REL)),paint("PCT",r.l?Math.min(1,r.a.REL/r.l):0),paint("TXT",r.ej?"EJECUTADO":r.ini?"EN PROCESO":"SIN INICIAR"),paint("TXT",(r.t.protFotos||[]).length?"FIRMADO (foto)":normE(r.t.estado)),paint("TXT",r.t.fFirma?fmtD(r.t.fFirma):""),paint("TXT",r.t.ph?"SI":"NO"),paint("TXT",r.t.dens?"SI":"NO")]),
-    ...(LR.length?[[paint("TOT","Total"),...Array(4).fill(paint("TOT","")),paint("TOTN",r2(LR.reduce((x,r)=>x+r.l,0))),...Array(4).fill(paint("TOT","")),...["EXC","CAM","TUB","REL"].map(k=>paint("TOTN",r2(LR.reduce((x,r)=>x+r.a[k],0)))),...Array(6).fill(paint("TOT",""))]]:[[paint("MUTT","Aún no hay tramos de línea registrados en la app")]]),[],
+  const LL=[...(S.lin||[])].sort((a,b)=>lName(a).localeCompare(lName(b),"es",{numeric:true}));const LR=LL.map(t=>{const a=lAv(t);const g=lGeo(t);const l=g.L;const ej=lEj(g,a);return{t,a,g,l,ej,ini:a.EXC>0}});
+  out.LINEA=[H(["Tramo","Cuadrante","Sector","Condición","DN","Excavación (m)","Tubería (m)","H.P. (m)","Pend. (‰)","TN (m)","TR (m)","Excavado","Cama","Tubería inst.","Relleno","Avance","Estado","Protocolo","F. firma","PH","Densidad"]),
+    ...LR.map(r=>[paint("TXT",lName(r.t)),paint("TXT",r.t.cuad||""),paint("TXT",r.t.sec||""),paint("TXT",r.t.cond==="RH"?"Rehabilitado":"Proyectado"),paint("NUM",+r.t.dn||200),paint("NUM",r2(r.g.LX||0)),paint("NUM",r2(r.l)),paint("NUM",r.g.HP?r2(r.g.HP):0),paint("NUM",r.g.PEND!=null?r2(r.g.PEND):0),paint("NUM",+r.t.tn||0),paint("NUM",+r.t.tr||0),
+      paint("NUM",r2(r.a.EXC)),paint("NUM",r2(r.a.CAM)),paint("NUM",r2(r.a.TUB)),paint("NUM",r2(r.a.REL)),paint("PCT",r.g.LX?Math.min(1,r.a.REL/r.g.LX):0),paint("TXT",r.ej?"EJECUTADO":r.ini?"EN PROCESO":"SIN INICIAR"),paint("TXT",(r.t.protFotos||[]).length?"FIRMADO (foto)":normE(r.t.estado)),paint("TXT",r.t.fFirma?fmtD(r.t.fFirma):""),paint("TXT",r.t.ph?"SI":"NO"),paint("TXT",r.t.dens?"SI":"NO")]),
+    ...(LR.length?[[paint("TOT","Total"),...Array(4).fill(paint("TOT","")),paint("TOTN",r2(LR.reduce((x,r)=>x+(r.g.LX||0),0))),paint("TOTN",r2(LR.reduce((x,r)=>x+r.l,0))),...Array(4).fill(paint("TOT","")),...["EXC","CAM","TUB","REL"].map(k=>paint("TOTN",r2(LR.reduce((x,r)=>x+r.a[k],0)))),...Array(6).fill(paint("TOT",""))]]:[[paint("MUTT","Aún no hay tramos de línea registrados en la app")]]),[],
     G("AVANCE DIARIO",5),H(["Fecha","Tramo","Actividad","Metros","Nota"]),...[...(S.lav||[])].sort((a,b)=>a.fecha<b.fecha?-1:1).map(x=>{const t=LL.find(z=>z.id===x.lineaId);return[paint("TXT",fmtD(x.fecha)),paint("TXT",t?lName(t):(x.tramo||"")),paint("TXT",ACT_N[x.act]||x.act),paint("NUM",r2(+x.m||0)),paint("TXT",x.nota||"")]})];
   const BB=[...(S.bz||[])].sort((a,b)=>String(a.cod).localeCompare(String(b.cod),"es",{numeric:true}));
   out.BUZONES=[H(["Código","Cuadrante","Sector","Condición","Tipo","CT","CF","H","X","Y","Etapas","Etapa actual","Fecha","Estado","Protocolo","F. firma"]),
     ...(BB.length?BB.map(z=>{const A=bzAv(z);return[paint("TXT",z.cod),paint("TXT",z.cuad||""),paint("TXT",z.sec||""),paint("TXT",z.cond||""),paint("TXT",bzEx(z)?"EXISTENTE (intervención)":"CONSTRUCCIÓN"),paint("N4",+z.ct||0),paint("N4",+z.cf||0),paint("NUM",bzH(z)!=null?r2(bzH(z)):0),paint("NUM",+z.x||0),paint("NUM",+z.y||0),paint("TXT",A.hechas+" / "+A.tot),paint("TXT",A.ult),paint("TXT",A.f?fmtD(A.f):""),paint("TXT",A.ex?(A.interv?"INTERVENIDO":"SIN TRABAJOS"):A.ej?"CONSTRUIDO":A.ini?"EN CONSTRUCCIÓN":"SIN INICIAR"),paint("TXT",(z.protFotos||[]).length?"FIRMADO (foto)":normE(z.estado)),paint("TXT",z.fFirma?fmtD(z.fFirma):"")]}):[[paint("MUTT","Aún no hay buzones registrados en la app")]])];
   const T=lTot();const w0=wkOf(d0);const mW=k=>(S.lav||[]).filter(x=>x.act===k&&x.fecha&&wkOf(x.fecha)===w0).reduce((x,y)=>x+(+y.m||0),0);
-  out.COSTOS_G.push(["Tramos de línea",LL.length],["Tramos ejecutados",LR.filter(r=>r.ej).length],["Tramos en proceso",LR.filter(r=>r.ini&&!r.ej).length],["Longitud de tubería (m)",r2(T.L)],["Tubería instalada (m)",r2(T.TUB)],["Rellenado (m)",r2(T.REL)],["Avance de línea",T.L?r2(T.REL/T.L):0],["Excavado esta semana (m)",r2(mW("EXC"))],["Instalado esta semana (m)",r2(mW("TUB"))],["Tramos con protocolo firmado",LL.filter(t=>(t.protFotos||[]).length).length],
-    ["Buzones a construir",BB.filter(z=>!bzEx(z)).length],["Buzones construidos",BB.filter(z=>bzAv(z).ej).length],["Buzones en proceso",BB.filter(z=>{const a=bzAv(z);return a.ini&&!a.ej}).length],["Buzones con protocolo firmado",BB.filter(z=>(z.protFotos||[]).length).length],["Buzones existentes intervenidos",BB.filter(z=>bzAv(z).interv).length]);
+  out.COSTOS_G.push(["Tramos de línea",LL.length],["Tramos ejecutados",LR.filter(r=>r.ej).length],["Tramos en proceso",LR.filter(r=>r.ini&&!r.ej).length],["Longitud de tubería (m)",r2(T.L)],["Tubería instalada (m)",r2(T.TUB)],["Rellenado (m)",r2(T.REL)],["Avance de línea",T.LX?r2(T.REL/T.LX):0],["Excavado esta semana (m)",r2(mW("EXC"))],["Instalado esta semana (m)",r2(mW("TUB"))],["Tramos con protocolo firmado",LL.filter(t=>(t.protFotos||[]).length).length],
+    ["Buzones a construir",BB.filter(z=>!bzEx(z)).length],["Buzones construidos",BB.filter(z=>bzAv(z).ej).length],["Buzones en proceso",BB.filter(z=>{const a=bzAv(z);return a.ini&&!a.ej}).length],["Buzones con protocolo firmado",BB.filter(z=>(z.protFotos||[]).length).length],["Buzones existentes intervenidos",BB.filter(z=>bzAv(z).interv).length],["Longitud de excavación (m)",r2(T.LX)],["Excavado (m)",r2(T.EXC)]);
   return out}
 // ---------- Excel en OneDrive
 const OD={server:"Microsoft 365",driveId:"e33be57da50b9841",folder:"E33BE57DA50B9841!sf75b5219022a44a5bf6d6a62e158b318",file:"CONTROL CONEXIONES DOMICILIARIAS.xlsx",
@@ -2298,14 +2302,17 @@ function lGeo(t){const a=bzOf(t.bi),b=bzOf(t.bf);const C=lCfg();const g={a,b};
   if(a&&b&&a.cf!==""&&b.cf!==""&&a.cf!=null&&b.cf!=null)g.DH=(+a.cf)-(+b.cf);
   if(g.LH!=null&&g.DH!=null){g.LE=Math.hypot(g.LH,g.DH);g.LC=g.LE-C.caras;g.LT=g.LC+C.emp;g.PEND=g.LH?g.DH/g.LH*1000:null}
   const ha=bzH(a),hb=bzH(b);g.Hi=ha;g.Hf=hb;g.HPc=ha!=null&&hb!=null?(ha+hb)/2:null;
-  g.L=t.L!==""&&t.L!=null&&+t.L?+t.L:(g.LT!=null?g.LT:0);g.HP=t.hp!==""&&t.hp!=null&&+t.hp?+t.hp:g.HPc;return g}
+  g.L=t.L!==""&&t.L!=null&&+t.L?+t.L:(g.LT!=null?g.LT:0);g.LX=t.lx!==""&&t.lx!=null&&+t.lx?+t.lx:(g.LC!=null?g.LC:g.L);g.HP=t.hp!==""&&t.hp!=null&&+t.hp?+t.hp:g.HPc;return g}
+// metas por actividad: excavación y relleno sobre la longitud de excavación; cama y tubería sobre la tubería instalada
+const lMeta=(g,k)=>k==="EXC"||k==="REL"?g.LX:g.L;
+const lEj=(g,a)=>!!(g.L&&a.TUB>=g.L-0.05&&a.REL>=g.LX-0.05);
 function lAv(t){const o={EXC:0,CAM:0,TUB:0,REL:0};(S.lav||[]).filter(a=>a.lineaId===t.id).forEach(a=>{o[a.act]=(o[a.act]||0)+(+a.m||0)});return o}
-function lTot(){const T={L:0,EXC:0,CAM:0,TUB:0,REL:0};(S.lin||[]).forEach(t=>{const a=lAv(t);const l=lGeo(t).L;T.L+=l;["EXC","CAM","TUB","REL"].forEach(k=>T[k]+=l?Math.min(a[k],l):a[k])});return T}
+function lTot(){const T={L:0,LX:0,EXC:0,CAM:0,TUB:0,REL:0};(S.lin||[]).forEach(t=>{const a=lAv(t);const g=lGeo(t);T.L+=g.L;T.LX+=g.LX||0;["EXC","CAM","TUB","REL"].forEach(k=>{const m=lMeta(g,k);T[k]+=m?Math.min(a[k],m):a[k]})});return T}
 const barL=(v,l)=>{const p=l?Math.min(1,v/l):0;return el("div",{style:"min-width:92px"},el("div",{style:"font-size:12px;font-weight:700"},n1(v)+" / "+n1(l)+" m"),el("div",{style:"height:6px;border-radius:3px;background:var(--line);margin-top:3px"},el("div",{style:`height:6px;border-radius:3px;width:${Math.round(p*100)}%;background:var(${p>=1?"--ok":"--blue"})`})))};
 const n3=x=>x==null||isNaN(x)?"—":(+x).toLocaleString("es-PE",{minimumFractionDigits:3,maximumFractionDigits:3,useGrouping:false});
 function renderLin(){if(!$("lin"))return;const L=[...(S.lin||[])].sort((a,b)=>lName(a).localeCompare(lName(b),"es",{numeric:true}));const T=lTot();
-  $("lnK").replaceChildren(kc(String(L.length),"Tramos de línea"),kc(n1(T.L)+" m","Tubería a instalar"),kc(n1(T.EXC)+" m","Excavado"),kc(n1(T.TUB)+" m","Tubería instalada","ok"),kc(n1(T.REL)+" m","Rellenado"),kc(T.L?Math.round(T.REL/T.L*100)+"%":"—","Avance (relleno / longitud)"),kc(L.filter(t=>normE(t.estado)==="APROBADO").length+" / "+L.length,"Protocolos aprobados"),kc(String(L.filter(t=>(t.protFotos||[]).length).length),"Con foto del protocolo firmado","ok"));
-  const s=$("la_tramo");const cur=s.value;s.replaceChildren(...(L.length?L.map(t=>new Option(lName(t)+" · "+n1(lGeo(t).L)+" m",t.id)):[new Option("Primero registra un tramo abajo","")]));if([...s.options].some(o=>o.value===cur))s.value=cur;
+  $("lnK").replaceChildren(kc(String(L.length),"Tramos de línea"),kc(n1(T.EXC)+" / "+n1(T.LX)+" m","Excavación"),kc(n1(T.TUB)+" / "+n1(T.L)+" m","Tubería instalada","ok"),kc(n1(T.REL)+" / "+n1(T.LX)+" m","Relleno"),kc(T.LX?Math.round(T.REL/T.LX*100)+"%":"—","Avance (relleno / excavación)"),kc(L.filter(t=>normE(t.estado)==="APROBADO").length+" / "+L.length,"Protocolos aprobados"),kc(String(L.filter(t=>(t.protFotos||[]).length).length),"Con foto del protocolo firmado","ok"));
+  const s=$("la_tramo");const cur=s.value;s.replaceChildren(...(L.length?L.map(t=>{const g=lGeo(t);return new Option(lName(t)+" · excav. "+n1(g.LX||0)+" m · tub. "+n1(g.L)+" m",t.id)}):[new Option("Primero registra un tramo abajo","")]));if([...s.options].some(o=>o.value===cur))s.value=cur;
   if(!$("la_act").options.length)$("la_act").replaceChildren(...ACT_L.map(([k,n])=>new Option(n,k)));if(!$("la_fecha").value)$("la_fecha").value=hoy();hintLav();calcL();
   $("dlCu").replaceChildren(...cuList().map(c=>el("option",{value:c})));$("dlBz").replaceChildren(...(S.bz||[]).map(b=>el("option",{value:b.cod})));
   const b=$("lnBody");if(!b.contains(document.activeElement))b.replaceChildren(...(L.length?L.map(t=>{const a=lAv(t);const g=lGeo(t);const l=g.L;
@@ -2313,32 +2320,32 @@ function renderLin(){if(!$("lin"))return;const L=[...(S.lin||[])].sort((a,b)=>lN
     const chk=(k,lab)=>{const c=el("input",{type:"checkbox"});c.checked=!!t[k];c.onchange=()=>updLin(t,{[k]:c.checked,[k+"F"]:c.checked?(t[k+"F"]||hoy()):""});return el("label",{style:"display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap"},c,lab+(t[k]&&t[k+"F"]?" "+fmtD(t[k+"F"]).slice(0,5):""))};
     const nf=(S.lav||[]).filter(x=>x.lineaId===t.id).reduce((s,x)=>s+(x.fotos||[]).length,0);
     return el("tr",{},el("td",{style:"font-weight:700;white-space:nowrap"},lName(t),el("div",{class:"sub",style:"margin:0;font-weight:400"},[t.sec&&"Sector "+t.sec,t.cuad?"Cuadrante "+t.cuad:"Sin cuadrante",t.calle].filter(Boolean).join(" · "))),
-      el("td",{style:"white-space:nowrap;font-size:13px"},(t.cond==="RH"?"Rehabilitado":"Proyectado")+" · DN "+(t.dn||200),el("div",{class:"sub",style:"margin:0"},"H.P. "+(g.HP?n2(g.HP)+" m":"—")+" · pend. "+(g.PEND!=null?n2(g.PEND)+" ‰":"—")),el("div",{class:"sub",style:"margin:0"},"TN "+n2(+t.tn||0)+" m · TR "+n2(+t.tr||0)+" m")),
-      el("td",{},barL(a.EXC,l)),el("td",{},barL(a.CAM,l)),el("td",{},barL(a.TUB,l)),el("td",{},barL(a.REL,l)),el("td",{},sel),el("td",{},chk("ph","Prueba hidráulica"),chk("dens","Densidad")),
+      el("td",{style:"white-space:nowrap;font-size:13px"},(t.cond==="RH"?"Rehabilitado":"Proyectado")+" · DN "+(t.dn||200),el("div",{class:"sub",style:"margin:0"},"H.P. "+(g.HP?n2(g.HP)+" m":"—")+" · pend. "+(g.PEND!=null?n2(g.PEND)+" ‰":"—")),el("div",{class:"sub",style:"margin:0"},"Excav. "+n2(g.LX||0)+" m · tubería "+n2(l)+" m"),el("div",{class:"sub",style:"margin:0"},"TN "+n2(+t.tn||0)+" m · TR "+n2(+t.tr||0)+" m")),
+      el("td",{},barL(a.EXC,g.LX)),el("td",{},barL(a.CAM,l)),el("td",{},barL(a.TUB,l)),el("td",{},barL(a.REL,g.LX)),el("td",{},sel),el("td",{},chk("ph","Prueba hidráulica"),chk("dens","Densidad")),
       el("td",{style:"white-space:nowrap"},...protBtns("L",t)," ",nf?el("button",{class:"lnk n",onclick:()=>verFotosL(t)},"Fotos ("+nf+")"):null," ",el("button",{class:"lnk n",onclick:()=>editarL(t)},"Editar")," ",el("button",{class:"lnk",onclick:()=>borrarL(t)},"Quitar")))}):[el("tr",{},el("td",{colspan:"9",style:"color:var(--mut)"},"Aún no hay tramos de línea. Regístralos abajo."))]));
   const H=[...(S.lav||[])].sort((a,b)=>a.fecha<b.fecha?1:a.fecha>b.fecha?-1:(b.creado||0)-(a.creado||0));
   $("laBody").replaceChildren(...(H.length?H.slice(0,150).map(x=>{const t=L.find(z=>z.id===x.lineaId);return el("tr",{},el("td",{},fmtD(x.fecha)),el("td",{},t?lName(t):(x.tramo||"(tramo quitado)")),el("td",{},ACT_N[x.act]||x.act),el("td",{class:"num"},n2(+x.m||0)),el("td",{style:"white-space:normal"},x.nota||""),el("td",{},el("button",{class:"lnk",onclick:()=>borrarLav(x)},"Quitar")))}):[el("tr",{},el("td",{colspan:"6",style:"color:var(--mut)"},"Sin avances registrados."))]))}
-function calcL(){if(!$("l_calc"))return;const t={bi:$("l_bi").value,bf:$("l_bf").value,L:$("l_L").value,hp:$("l_hp").value};const g=lGeo(t);
+function calcL(){if(!$("l_calc"))return;const t={bi:$("l_bi").value,bf:$("l_bf").value,L:$("l_L").value,lx:$("l_lx").value,hp:$("l_hp").value};const g=lGeo(t);
   if(!t.bi||!t.bf){$("l_calc").textContent="";return}
   const fal=[!g.a&&t.bi,!g.b&&t.bf].filter(Boolean);
   $("l_calc").textContent=fal.length?"Falta registrar en Buzones: "+fal.join(", ").toUpperCase()+". Mientras tanto escribe la longitud y la altura promedio a mano.":
-    `LH = ${n3(g.LH)} · DH = ${n3(g.DH)} · entre ejes = ${n3(g.LE)} · entre caras = ${n3(g.LC)} · tubería instalada = ${n3(g.LT)} m · H inicio ${n3(g.Hi)} · H fin ${n3(g.Hf)} · H.P. = ${n2(g.HPc)} m · pendiente = ${n3(g.PEND)} ‰`;
-  $("l_L").placeholder=g.LT!=null?n3(g.LT)+" (auto)":"automática";$("l_hp").placeholder=g.HPc!=null?n2(g.HPc)+" (auto)":"automática"}
-function hintLav(){const t=(S.lin||[]).find(z=>z.id===$("la_tramo").value);if(!t){$("la_hint").textContent="";return}const a=lAv(t);const k=$("la_act").value;const f=Math.max(0,lGeo(t).L-(a[k]||0));
+    `LH = ${n3(g.LH)} · DH = ${n3(g.DH)} · entre ejes = ${n3(g.LE)} · entre caras = ${n3(g.LC)} (excavación) · tubería instalada = ${n3(g.LT)} m · H inicio ${n3(g.Hi)} · H fin ${n3(g.Hf)} · H.P. = ${n2(g.HPc)} m · pendiente = ${n3(g.PEND)} ‰`;
+  $("l_L").placeholder=g.LT!=null?n3(g.LT)+" (auto)":"automática";$("l_lx").placeholder=g.LC!=null?n3(g.LC)+" (auto, entre caras)":"automática";$("l_hp").placeholder=g.HPc!=null?n2(g.HPc)+" (auto)":"automática"}
+function hintLav(){const t=(S.lin||[]).find(z=>z.id===$("la_tramo").value);if(!t){$("la_hint").textContent="";return}const a=lAv(t);const k=$("la_act").value;const f=Math.max(0,lMeta(lGeo(t),k)-(a[k]||0));
   $("la_hint").textContent=`Faltan ${n2(f)} m de ${(ACT_N[k]||"").toLowerCase()} en este tramo.`;$("la_m").placeholder=f?n2(f):""}
 async function updLin(t,o){try{await db.doc("linea/"+t.id).update(o);msg("Guardado")}catch(e){msg("No se pudo guardar")}}
-const LF=[["l_bi","bi"],["l_bf","bf"],["l_cond","cond"],["l_dn","dn"],["l_L","L"],["l_hp","hp"],["l_tn","tn"],["l_tr","tr"],["l_calle","calle"],["l_plano","plano"],["l_cuad","cuad"],["l_sec","sec"],["l_fre","fre"],["l_nreg","nreg"]];
+const LF=[["l_bi","bi"],["l_bf","bf"],["l_cond","cond"],["l_dn","dn"],["l_L","L"],["l_lx","lx"],["l_hp","hp"],["l_tn","tn"],["l_tr","tr"],["l_calle","calle"],["l_plano","plano"],["l_cuad","cuad"],["l_sec","sec"],["l_fre","fre"],["l_nreg","nreg"]];
 function editarL(t){lEdit=t.id;LF.forEach(([i,k])=>$(i).value=t[k]??($(i).tagName==="SELECT"?$(i).options[0].value:""));$("lSave").textContent="Guardar cambios";$("lCancel").hidden=false;$("lnTit").textContent="Editar tramo "+lName(t);calcL();$("fLin").scrollIntoView({behavior:"smooth",block:"start"})}
 function finL(){lEdit=null;LF.forEach(([i])=>{if($(i).tagName!=="SELECT")$(i).value=""});$("l_sec").value="4";$("l_cuad").value="";$("lSave").textContent="Registrar tramo";$("lCancel").hidden=true;$("lnTit").textContent="Registrar tramo de línea";calcL()}
 async function guardarL(e){e.preventDefault();if(!db)return msg("Sin conexión al registro");const U=v=>v.trim().toUpperCase().replace(/\s+/g,"");const num=id=>$(id).value===""?"":+$(id).value;
-  const d={bi:U($("l_bi").value),bf:U($("l_bf").value),cond:$("l_cond").value,dn:+$("l_dn").value,L:num("l_L"),hp:num("l_hp"),tn:num("l_tn"),tr:num("l_tr"),calle:$("l_calle").value.trim(),plano:$("l_plano").value.trim(),cuad:$("l_cuad").value.trim(),sec:$("l_sec").value.trim(),fre:$("l_fre").value.trim(),nreg:$("l_nreg").value.trim()};
+  const d={bi:U($("l_bi").value),bf:U($("l_bf").value),cond:$("l_cond").value,dn:+$("l_dn").value,L:num("l_L"),lx:num("l_lx"),hp:num("l_hp"),tn:num("l_tn"),tr:num("l_tr"),calle:$("l_calle").value.trim(),plano:$("l_plano").value.trim(),cuad:$("l_cuad").value.trim(),sec:$("l_sec").value.trim(),fre:$("l_fre").value.trim(),nreg:$("l_nreg").value.trim()};
   if(!d.bi||!d.bf)return msg("Escribe el buzón de inicio y el de fin");if(!d.cuad){const z=bzOf(d.bi)||bzOf(d.bf);if(z&&z.cuad)d.cuad=z.cuad}d.cuad=cuNum(d.cuad);if(!d.cuad)return msg("Escribe el cuadrante (ej. 41): define la carpeta de OneDrive donde se guardan sus protocolos y valorizaciones");if(!cuMap(d.cuad))ensureCu(d.cuad);if(!d.sec)d.sec="4";if(!lGeo(d).L)return msg("Registra los dos buzones con coordenadas y cotas, o escribe la longitud");
   if(!lEdit&&(S.lin||[]).some(t=>nk(t.bi)===nk(d.bi)&&nk(t.bf)===nk(d.bf)))return msg("Ese tramo ya está registrado");
   try{if(lEdit){await db.doc("linea/"+lEdit).update(d);msg("Tramo actualizado")}else{await db.collection("linea").add(stamp({...d,estado:"ABIERTO",ph:false,dens:false,creado:Date.now()}));msg("Tramo registrado")}finL()}catch(err){msg("No se pudo guardar")}}
 async function borrarL(t){if((S.lav||[]).some(x=>x.lineaId===t.id))return msg("Ese tramo tiene avances: quita primero sus avances del historial");if(!confirma(borrarL,t.id))return;try{await db.doc("linea/"+t.id).delete();msg("Tramo quitado")}catch(e){msg("No se pudo quitar")}}
 async function guardarLav(e){e.preventDefault();if(!db)return msg("Sin conexión al registro");const t=(S.lin||[]).find(z=>z.id===$("la_tramo").value);if(!t)return msg("Primero registra el tramo de línea");
-  const k=$("la_act").value;const m=+$("la_m").value||0;if(!m)return msg("Escribe los metros");const a=lAv(t);const l=lGeo(t).L;
-  if(l&&a[k]+m>l+0.05)return msg(`Con eso pasarías la tubería del tramo (${n2(l)} m): faltan ${n2(Math.max(0,l-a[k]))} m`);
+  const k=$("la_act").value;const m=+$("la_m").value||0;if(!m)return msg("Escribe los metros");const a=lAv(t);const l=lMeta(lGeo(t),k);
+  if(l&&a[k]+m>l+0.05)return msg(`Con eso pasarías la ${k==="EXC"||k==="REL"?"longitud de excavación":"tubería"} del tramo (${n2(l)} m): faltan ${n2(Math.max(0,l-a[k]))} m`);
   const orden=["EXC","CAM","TUB","REL"];const prev=orden[orden.indexOf(k)-1];const aviso=prev&&a[k]+m>a[prev]+0.05?` · ojo: supera ${ACT_N[prev].toLowerCase()} (${n2(a[prev])} m)`:"";
   const fs=[...$("la_fot").files];const up=fs.length?await subirArch(fs):[];
   try{await db.collection("avance_linea").add(stamp({fecha:$("la_fecha").value||hoy(),lineaId:t.id,tramo:lName(t),act:k,m,nota:$("la_nota").value.trim(),fotos:up,creado:Date.now()}));["la_m","la_nota","la_fot"].forEach(i=>$(i).value="");msg(`${n2(m)} m de ${ACT_N[k].toLowerCase()} registrados${aviso}`)}catch(err){msg("No se pudo registrar")}}
@@ -2400,7 +2407,7 @@ function elegirLB(){const L=S.lin||[],B=S.bz||[];sheet("¿Qué protocolo se firm
   ...(L.length?[["〰️","Tramo de línea","PT-19 · "+L.length+" tramo(s)",()=>sheet("¿Qué tramo de línea?",L.map(t=>["〰️",lName(t),normE(t.estado),()=>fotoProtX("L",t)]))]]:[]),
   ...(B.length?[["⭕","Buzón","PT-18 · "+B.length+" buzón(es)",()=>sheet("¿Qué buzón?",B.map(z=>["⭕",z.cod,normE(z.estado),()=>fotoProtX("B",z)]))]]:[])])}
 function initLin(){$("fLin").onsubmit=guardarL;$("lCancel").onclick=finL;$("fLav").onsubmit=guardarLav;$("la_tramo").onchange=hintLav;$("la_act").onchange=hintLav;
-  ["l_bi","l_bf","l_L","l_hp"].forEach(i=>$(i).addEventListener("input",calcL));$("fBz").onsubmit=guardarB;$("bCancel").onclick=finB;["b_ct","b_cf"].forEach(i=>$(i).addEventListener("input",renderBz))}
+  ["l_bi","l_bf","l_L","l_lx","l_hp"].forEach(i=>$(i).addEventListener("input",calcL));$("fBz").onsubmit=guardarB;$("bCancel").onclick=finB;["b_ct","b_cf"].forEach(i=>$(i).addEventListener("input",renderBz))}
 
 // ================= GESTIÓN: costo real, cobranza, restricciones, adicionales, dossier
 const nk=s=>String(s||"").replace(/\s+/g,"").toUpperCase();
@@ -2536,20 +2543,20 @@ function renderGestDash(){const box=$("costos");if(!box)return;let g=$("gestDash
 // ---------- indicadores de línea (tramos de buzón a buzón) en Inicio
 function renderLinDash(){const box=$("gestDash");if(!box)return;let g=$("linDash");if(!g){g=el("div",{id:"linDash",class:"card",style:"margin-top:12px"});box.after(g)}
   const L=[...(S.lin||[])];const B=S.bz||[];const d0=hoy();const w0=wkOf(d0);
-  const rows=L.map(t=>{const a=lAv(t);const l=lGeo(t).L;const ej=l&&a.REL>=l-0.05;const ini=a.EXC>0;return{t,a,l,ej,ini,pct:l?Math.min(1,a.REL/l):0}});
+  const rows=L.map(t=>{const a=lAv(t);const g=lGeo(t);const l=g.L;const ej=lEj(g,a);const ini=a.EXC>0;return{t,a,g,l,ej,ini,pct:g.LX?Math.min(1,a.REL/g.LX):0}});
   const T=lTot();const ej=rows.filter(r=>r.ej).length,proc=rows.filter(r=>r.ini&&!r.ej).length,sin=rows.length-ej-proc;
   const mH=k=>(S.lav||[]).filter(x=>x.act===k&&x.fecha===d0).reduce((s,x)=>s+(+x.m||0),0),mW=k=>(S.lav||[]).filter(x=>x.act===k&&x.fecha&&wkOf(x.fecha)===w0).reduce((s,x)=>s+(+x.m||0),0);
   const pf=L.filter(t=>(t.protFotos||[]).length).length;
   if(!L.length&&!B.length){g.replaceChildren(el("h2",{style:"margin:0 0 4px"},"Línea de alcantarillado"),el("p",{class:"sub",style:"margin:0"},"Aún no hay tramos de línea. Regístralos en Más › Línea (primero sus buzones en Más › Buzones)."));return}
   rows.sort((a,b)=>(a.ej-b.ej)||(b.pct-a.pct)||lName(a.t).localeCompare(lName(b.t),"es",{numeric:true}));
   g.replaceChildren(el("div",{class:"head",style:"margin:0 0 8px"},el("h2",{style:"margin:0"},"Línea y buzones · tramos de buzón a buzón"),el("button",{class:"lnk n",onclick:()=>go("lin")},"Ver línea")),
-    el("div",{class:"kpis"},kc(ej+" / "+L.length,"Tramos ejecutados (rellenados completos)","ok",()=>go("lin")),kc(String(proc),"Tramos en proceso",proc?"warn":""),kc(String(sin),"Tramos sin iniciar"),
-      kc(n1(T.TUB)+" / "+n1(T.L)+" m","Tubería instalada",""),kc(T.L?Math.round(T.REL/T.L*100)+"%":"—","Avance de línea (relleno / longitud)"),
+    el("div",{class:"kpis"},kc(ej+" / "+L.length,"Tramos ejecutados (tubería y relleno completos)","ok",()=>go("lin")),kc(String(proc),"Tramos en proceso",proc?"warn":""),kc(String(sin),"Tramos sin iniciar"),
+      kc(n1(T.EXC)+" / "+n1(T.LX)+" m","Excavación",""),kc(n1(T.TUB)+" / "+n1(T.L)+" m","Tubería instalada",""),kc(T.LX?Math.round(T.REL/T.LX*100)+"%":"—","Avance de línea (relleno / excavación)"),
       kc(Math.round(mH("EXC"))+" / "+Math.round(mH("TUB"))+" m","Hoy: excavado / instalado"),kc(Math.round(mW("EXC"))+" / "+Math.round(mW("TUB"))+" / "+Math.round(mW("REL"))+" m","Semana: excav. / instal. / rellen."),
       kc(pf+" / "+L.length,"Tramos con protocolo firmado (foto)",pf<ej?"warn":"ok",()=>go("lin")),kc(B.filter(b=>bzAv(b).ej).length+" / "+B.filter(b=>!bzEx(b)).length,"Buzones construidos","ok",()=>go("bzn")),kc(String(B.filter(b=>{const a=bzAv(b);return a.ini&&!a.ej}).length),"Buzones en construcción","",()=>go("bzn")),kc(String(B.filter(b=>bzAv(b).interv).length),"Buzones existentes intervenidos","",()=>go("bzn")),kc(B.filter(b=>(b.protFotos||[]).length).length+" / "+B.length,"Buzones con protocolo firmado","",()=>go("bzn"))),
     rows.length?el("div",{class:"scroll",style:"border:0;margin-top:8px;max-height:360px;overflow:auto"},el("table",{},el("thead",{},el("tr",{},el("th",{},"Tramo"),el("th",{},"Excavado"),el("th",{},"Tubería"),el("th",{},"Relleno"),el("th",{},"Estado"))),
       el("tbody",{},...rows.map(r=>el("tr",{},el("td",{style:"font-weight:700;white-space:nowrap"},lName(r.t),el("div",{class:"sub",style:"margin:0;font-weight:400"},(r.t.cuad?"C"+r.t.cuad+" · ":"")+(r.t.cond==="RH"?"Rehab.":"Proy.")+" DN "+(r.t.dn||200))),
-        el("td",{},barL(r.a.EXC,r.l)),el("td",{},barL(r.a.TUB,r.l)),el("td",{},barL(r.a.REL,r.l)),
+        el("td",{},barL(r.a.EXC,r.g.LX)),el("td",{},barL(r.a.TUB,r.l)),el("td",{},barL(r.a.REL,r.g.LX)),
         el("td",{style:"white-space:nowrap;font-size:13px;font-weight:700;color:var("+(r.ej?"--ok":r.ini?"--warn":"--mut")+")"},r.ej?"Ejecutado":r.ini?"En proceso":"Sin iniciar",el("div",{class:"sub",style:"margin:0;font-weight:400"},(r.t.protFotos||[]).length?"✓ protocolo firmado":normE(r.t.estado).toLowerCase()))))))):null)}
 function renderGest(P){const f=[["cos",renderCos],["cob",renderCob],["res",()=>renderRes(P)],["adi",renderAdi],["dos",renderDos],["dash",renderGestDash],["línea",renderLinDash]];for(const [n,fn] of f){try{fn()}catch(e){console.log("gestión "+n,e)}}}
 function initGest(){
