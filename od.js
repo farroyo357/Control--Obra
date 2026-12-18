@@ -44,8 +44,21 @@ const ready=(async()=>{await app.initialize();const r=await app.handleRedirectPr
       o.querySelector("#odIn").onclick=()=>app.loginRedirect({scopes:SC,prompt:"select_account"});o.querySelector("#odCfg").onclick=()=>pantallaConfig()};
       document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}
   return account})();
-async function token(){await ready;try{return(await app.acquireTokenSilent({scopes:SC,account})).accessToken}
-  catch(e){if(e instanceof msal.InteractionRequiredAuthError||/interaction_required|consent_required|login_required/.test(String(e))){await app.acquireTokenRedirect({scopes:SC,account});await new Promise(()=>{})}throw e}}
+// Renovación de la sesión: al abrir la app se renueva sola (todavía no hay nada escrito). Después NUNCA se sale de la página
+// por sí sola (antes el sondeo de 15 s redirigía a Microsoft y se perdía lo que estabas escribiendo): muestra un aviso y lo
+// registrado queda guardado en el celular hasta que tocas "Renovar sesión".
+let arranque=true,avisoS=null;
+const esInter=e=>e instanceof msal.InteractionRequiredAuthError||/interaction_required|consent_required|login_required|no_tokens_found|monitor_window_timeout/.test(String(e&&(e.errorCode||e.message||e)));
+function avisoSesion(){if(avisoS)return;avisoS=document.createElement("div");avisoS.setAttribute("role","alert");
+  avisoS.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#7a4b00;color:#fff;border-radius:12px;padding:12px 14px;font:15px/1.35 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center;flex-wrap:wrap";
+  avisoS.innerHTML='<span style="flex:1 1 220px">Tu sesión de Microsoft venció. Lo que registres <b>no se pierde</b>: queda guardado en este celular y se sube al renovar.</span><button type="button" style="min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:#fff;color:#7a4b00;font-weight:700">Renovar sesión</button>';
+  let intentos=0;avisoS.querySelector("button").onclick=async()=>{intentos++;
+    try{const r=await app.acquireTokenPopup({scopes:SC,account});if(r&&r.account){account=r.account;app.setActiveAccount(account)}avisoS.remove();avisoS=null;sondeo()}
+    catch(e){if(intentos>=2){savePend();await app.acquireTokenRedirect({scopes:SC,account})}else avisoS.querySelector("span").innerHTML="No se abrió la ventana de Microsoft. Termina lo que estás escribiendo y toca otra vez <b>Renovar sesión</b>."}};
+  (document.body||document.documentElement).appendChild(avisoS)}
+async function token(){await ready;try{const t=(await app.acquireTokenSilent({scopes:SC,account})).accessToken;arranque=false;return t}
+  catch(e){if(esInter(e)){if(arranque){await app.acquireTokenRedirect({scopes:SC,account});await new Promise(()=>{})}
+      avisoSesion();const x=new Error("sesion_vencida");x.status=401;x.sesion=true;throw x}throw e}}
 async function g(path,opt={}){const t=await token();const r=await fetch(/^https?:/.test(path)?path:GRAPH+path,{...opt,headers:{Authorization:"Bearer "+t,...(opt.headers||{})}});
   if(!r.ok&&!opt.allow?.includes(r.status)){let b="";try{b=await r.text()}catch(e){}const e=new Error("Graph "+r.status+": "+b.slice(0,300));e.status=r.status;throw e}return r}
 const gj=async(p,o)=>(await g(p,o)).json();
